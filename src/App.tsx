@@ -14,6 +14,7 @@ import { Footer } from './components/Footer';
 import { FounderBento } from './components/FounderBento';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
+import { NotFoundPage } from './components/NotFoundPage';
 import { ScrollProgressBar } from './components/ScrollProgressBar';
 import { SectionBarrier } from './components/SectionBarrier';
 import { SeoHead } from './components/SeoHead';
@@ -77,10 +78,19 @@ export default function App() {
 
   const activeSlug = getEssaySlugFromPath(pathname);
   const activeEssay = activeSlug ? ESSAYS.find((item) => item.slug === activeSlug) : undefined;
+  const isHomeRoute = pathname === '/' || pathname === '';
+  const isNotFound = !isHomeRoute && !activeEssay;
 
   return (
     <MotionConfig reducedMotion="user">
       <div className="relative min-h-dvh w-full overflow-x-clip bg-[#39A9D5]">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-full focus:bg-[#111318] focus:px-5 focus:py-2.5 focus:text-[13.5px] focus:font-semibold focus:text-white focus:shadow-lg"
+        >
+          Skip to main content
+        </a>
+
         <ScrollProgressBar />
 
         {/* Full-website present sky-blue (#39A9D5) and crisp drifting cloud background */}
@@ -111,6 +121,12 @@ export default function App() {
               onNavigateEssay={handleNavigateEssay}
               onOpenContact={handleOpenContact}
             />
+          ) : isNotFound ? (
+            <NotFoundPage
+              pathname={pathname}
+              onNavigateHome={handleNavigateHome}
+              onOpenContact={handleOpenContact}
+            />
           ) : (
             <>
               <SeoHead
@@ -120,7 +136,7 @@ export default function App() {
                 type="profile"
               />
 
-              <main className="flex-1">
+              <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
                 <Hero onOpenContact={handleOpenContact} />
 
                 <SectionBarrier index="01" label="Founder Story & Capabilities" tone="white" />

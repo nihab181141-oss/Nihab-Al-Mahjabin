@@ -143,6 +143,11 @@
   p {
     text-wrap: pretty;
   }
+
+  :where(a, button, input, textarea, select, [tabindex]):focus-visible {
+    outline: 2.5px solid #0c2d48;
+    outline-offset: 3px;
+  }
 }
 
 @layer components {
@@ -208,6 +213,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
   .animate-cloud-drift,
   .animate-sun-glare,
   .animate-fade-up,
@@ -215,5 +224,9 @@
   .animate-marquee-right,
   .animate-marquee-left-slow {
     animation: none;
+  }
+
+  .marquee-edge-fade {
+    overflow-x: auto;
   }
 }

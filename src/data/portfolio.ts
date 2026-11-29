@@ -68,30 +68,31 @@ export const GITHUB_URL = 'https://github.com/nihab181141-oss';
 export const BRAND = {
   name: 'Nihab Al Mahjabin',
   email: 'nihabalmahjabin@gmail.com',
-  subheadline: 'Founder, CEO & Software Architect building high-utility SaaS, EdTech, and HealthTech products.',
+  subheadline:
+    'Entrepreneur, Software Architect & AI Researcher building scalable SaaS, EdTech, and HealthTech ventures.',
   intro:
-    'Building and scaling 6+ digital ventures from Bangladesh for global users—combining executive strategy, product design, and full-stack React & TypeScript architecture.',
+    'Driven by intellectual curiosity and disciplined execution—combining business strategy, artificial intelligence, and full-stack React & TypeScript engineering to turn ambitious ideas into enduring products.',
 };
 
 export const ROTATING_ROLES = [
-  'Founder & CEO',
+  'Founder & Strategist',
   'Software Architect',
-  'Product Strategist',
-  'Full-Stack Engineer',
-  'Open-Source Builder',
+  'AI Researcher',
+  'Venture Builder',
+  'Lifelong Student',
 ] as const;
 
 export const FOUNDER_BENTO = {
   eyebrow: 'Founder Story & Capabilities',
-  title: 'First-principles execution from problem to production.',
+  title: 'A visionary mindset grounded in discipline, research, and real execution.',
   storyParagraphs: [
-    'Every product I build starts by identifying a structural bottleneck—whether helping patients verify doctor credentials in Bangladesh, giving fresh graduates an accessible AI CV builder, or connecting students directly with vetted tutors.',
-    'Operating at the intersection of executive strategy and hands-on engineering, I take ventures from zero-to-one product framing through React, TypeScript, and Node.js deployment without unnecessary layers between idea and user.',
+    'Beyond titles or single disciplines, I treat knowledge as a compound advantage—bridging software engineering, AI research, business strategy, and venture building to solve problems that genuinely matter for people and society.',
+    'From helping patients verify doctor credentials in Bangladesh and empowering graduates with AI career tools, to building custom platforms for global partners, I believe in letting shipped work speak louder than words—combining long-term strategic thinking with hands-on React, TypeScript, and Node.js execution.',
   ],
   metrics: [
     { label: 'Ventures Founded', value: '6+' },
     { label: 'Years Shipping', value: '3+' },
-    { label: 'Core Focus', value: 'SaaS · EdTech · HealthTech' },
+    { label: 'Core Focus', value: 'AI · SaaS · Ventures' },
   ],
   pillars: [
     {
