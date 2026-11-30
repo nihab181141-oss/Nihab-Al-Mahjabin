@@ -6,6 +6,8 @@
 import { MotionConfig } from 'motion/react';
 import { useCallback, useEffect, useState } from 'react';
 import { BlogArticles } from './components/BlogArticles';
+import { CompaniesHelpedSection } from './components/CompaniesHelpedSection';
+import { CompaniesPage } from './components/CompaniesPage';
 import { ContactModal } from './components/ContactModal';
 import { ContactSection } from './components/ContactSection';
 import { EssayPage } from './components/EssayPage';
@@ -76,10 +78,20 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
-  const activeSlug = getEssaySlugFromPath(pathname);
+  const handleNavigateCompanies = useCallback(() => {
+    if (window.location.pathname !== '/companies') {
+      window.history.pushState({}, '', '/companies');
+      setPathname('/companies');
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  const normalizedPath = pathname === '/' ? '/' : pathname.replace(/\/+$/, '') || '/';
+  const activeSlug = getEssaySlugFromPath(normalizedPath);
   const activeEssay = activeSlug ? ESSAYS.find((item) => item.slug === activeSlug) : undefined;
-  const isHomeRoute = pathname === '/' || pathname === '';
-  const isNotFound = !isHomeRoute && !activeEssay;
+  const isCompaniesPage = normalizedPath === '/companies';
+  const isHomeRoute = normalizedPath === '/';
+  const isNotFound = !isHomeRoute && !isCompaniesPage && !activeEssay;
 
   return (
     <MotionConfig reducedMotion="user">
@@ -111,7 +123,9 @@ export default function App() {
           <Header
             onOpenContact={handleOpenContact}
             onNavigateHome={handleNavigateHome}
+            onNavigateCompanies={handleNavigateCompanies}
             isEssayPage={Boolean(activeEssay)}
+            isCompaniesPage={isCompaniesPage}
           />
 
           {activeEssay ? (
@@ -121,6 +135,8 @@ export default function App() {
               onNavigateEssay={handleNavigateEssay}
               onOpenContact={handleOpenContact}
             />
+          ) : isCompaniesPage ? (
+            <CompaniesPage />
           ) : isNotFound ? (
             <NotFoundPage
               pathname={pathname}
@@ -138,6 +154,8 @@ export default function App() {
 
               <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
                 <Hero onOpenContact={handleOpenContact} />
+
+                <CompaniesHelpedSection onNavigateCompanies={handleNavigateCompanies} />
 
                 <SectionBarrier index="01" label="Founder Story & Capabilities" tone="white" />
                 <FounderBento />

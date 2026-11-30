@@ -122,7 +122,7 @@ export function Footer({ onOpenContact, onNavigateHome, onNavigateEssay }: Foote
   return (
     <footer id="site-footer" className="border-t border-white/30 bg-white/55 backdrop-blur-md text-[#111318]">
       {/* Closing Conversion Banner */}
-      <div className="mx-auto max-w-[1200px] px-5 pt-20 pb-16 sm:px-7 sm:pt-24 sm:pb-20 lg:px-10">
+      <div className="mx-auto max-w-[1200px] px-5 pt-20 pb-28 sm:px-7 sm:pt-24 md:pb-20 lg:px-10">
         <div className="glass-card-sheen rounded-[32px] border border-white/20 bg-white/10 backdrop-blur-md p-8 sm:p-12 lg:p-14 shadow-[0_20px_50px_-28px_rgba(12,45,72,0.25)]">
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2.5 text-[11.5px] tracking-[0.16em] sm:text-[12.5px] sm:tracking-[0.2em] font-bold uppercase text-[#0c2d48]">

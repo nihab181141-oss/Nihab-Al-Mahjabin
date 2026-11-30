@@ -22,6 +22,7 @@
   --animate-marquee-left: marquee-left 78s linear infinite;
   --animate-marquee-right: marquee-right 84s linear infinite;
   --animate-marquee-left-slow: marquee-left 96s linear infinite;
+  --animate-companies-marquee: marquee-left 42s linear infinite;
 }
 
 @keyframes cloud-drift {
@@ -230,7 +231,8 @@
   .animate-fade-up,
   .animate-marquee-left,
   .animate-marquee-right,
-  .animate-marquee-left-slow {
+  .animate-marquee-left-slow,
+  .animate-companies-marquee {
     animation: none;
   }
 

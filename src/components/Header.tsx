@@ -6,28 +6,49 @@ import { BRAND } from '../data/portfolio';
 interface HeaderProps {
   onOpenContact: (topic?: string) => void;
   onNavigateHome: (sectionId?: string) => void;
+  onNavigateCompanies: () => void;
   isEssayPage?: boolean;
+  isCompaniesPage?: boolean;
 }
 
-const NAV_LINKS = [
-  { label: 'About', sectionId: 'about' },
-  { label: 'Ventures', sectionId: 'projects' },
-  { label: 'Open Source', sectionId: 'open-source' },
-  { label: 'Experience', sectionId: 'experience' },
-  { label: 'Writing', sectionId: 'writing' },
+interface NavLinkItem {
+  key: string;
+  label: string;
+  sectionId?: string;
+  routePath?: string;
+}
+
+const NAV_LINKS: NavLinkItem[] = [
+  { key: 'about', label: 'About', sectionId: 'about' },
+  { key: 'projects', label: 'Ventures', sectionId: 'projects' },
+  { key: 'open-source', label: 'Open Source', sectionId: 'open-source' },
+  { key: 'experience', label: 'Experience', sectionId: 'experience' },
+  { key: 'writing', label: 'Writing', sectionId: 'writing' },
+  { key: 'companies', label: 'Companies I Helped', routePath: '/companies' },
 ];
 
-export function Header({ onOpenContact, onNavigateHome, isEssayPage = false }: HeaderProps) {
+export function Header({
+  onOpenContact,
+  onNavigateHome,
+  onNavigateCompanies,
+  isEssayPage = false,
+  isCompaniesPage = false,
+}: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState<string | null>(
-    isEssayPage ? 'writing' : null
+    isCompaniesPage ? 'companies' : isEssayPage ? 'writing' : null
   );
 
   useEffect(() => {
     const updateHeaderState = () => {
       const y = window.scrollY;
       setScrolled(y > 20);
+
+      if (isCompaniesPage) {
+        setActiveSection('companies');
+        return;
+      }
 
       if (isEssayPage) {
         setActiveSection('writing');
@@ -47,6 +68,7 @@ export function Header({ onOpenContact, onNavigateHome, isEssayPage = false }: H
 
       let current: string | null = null;
       for (const link of NAV_LINKS) {
+        if (!link.sectionId) continue;
         const el = document.getElementById(link.sectionId);
         if (el && el.getBoundingClientRect().top <= 160) {
           current = link.sectionId;
@@ -62,12 +84,16 @@ export function Header({ onOpenContact, onNavigateHome, isEssayPage = false }: H
       window.removeEventListener('scroll', updateHeaderState);
       window.removeEventListener('resize', updateHeaderState);
     };
-  }, [isEssayPage]);
+  }, [isEssayPage, isCompaniesPage]);
 
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, sectionId?: string) => {
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, link?: NavLinkItem) => {
     e.preventDefault();
     setMobileOpen(false);
-    onNavigateHome(sectionId);
+    if (link?.routePath === '/companies') {
+      onNavigateCompanies();
+      return;
+    }
+    onNavigateHome(link?.sectionId);
   };
 
   return (
@@ -75,8 +101,8 @@ export function Header({ onOpenContact, onNavigateHome, isEssayPage = false }: H
       <header
         className={`sticky top-0 z-40 w-full transition-all duration-200 ${
           scrolled
-            ? 'border-b border-white/35 bg-white/25 backdrop-blur-md shadow-[0_12px_32px_-16px_rgba(12,45,72,0.28)] px-5 py-2.5 sm:px-7 lg:px-10'
-            : 'px-5 pt-5 sm:px-7 sm:pt-6 lg:px-10'
+            ? 'border-b border-white/35 bg-white/25 backdrop-blur-md shadow-[0_12px_32px_-16px_rgba(12,45,72,0.28)] px-5 py-2.5 sm:px-7 lg:px-8 xl:px-10'
+            : 'px-5 pt-5 sm:px-7 sm:pt-6 lg:px-8 xl:px-10'
         }`}
       >
         <div
@@ -84,36 +110,37 @@ export function Header({ onOpenContact, onNavigateHome, isEssayPage = false }: H
             scrolled ? '' : 'border-b border-[#111318]/10 pb-4'
           }`}
         >
-          <div className="flex h-13 items-center justify-between gap-6">
+          <div className="flex h-13 items-center justify-between gap-4 xl:gap-6">
             <a
               href="/"
               onClick={(e) => handleNavClick(e)}
-              className="flex items-center gap-3 whitespace-nowrap shrink-0 transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#111318]"
+              className="flex items-center gap-2.5 sm:gap-3 whitespace-nowrap shrink-0 transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#111318]"
             >
               <img
                 src="/assets/aistudio/nihab-al-mahjabin-icon-color_ca419e31.svg"
                 alt="Nihab Al Mahjabin emblem"
-                className="h-10 w-10 sm:h-11 sm:w-11 object-contain"
+                className="h-9 w-9 sm:h-10 sm:w-10 xl:h-11 xl:w-11 object-contain"
               />
               <img
                 src="/assets/aistudio/nihab-al-mahjabin-single-line_6d36e2ba.svg"
                 alt={BRAND.name}
-                className="h-6 sm:h-7 lg:h-8 w-auto object-contain"
+                className="h-5 sm:h-6 xl:h-7 w-auto object-contain"
               />
             </a>
 
             <nav
               aria-label="Primary navigation"
-              className="hidden lg:flex items-center gap-8 text-[14px] font-semibold"
+              className="hidden lg:flex items-center gap-4 xl:gap-6 text-[13px] xl:text-[14px] font-semibold"
             >
               {NAV_LINKS.map((link) => {
-                const isActive = activeSection === link.sectionId;
+                const isActive = activeSection === link.key;
+                const href = link.routePath ?? `/#${link.sectionId}`;
                 return (
                   <a
-                    key={link.sectionId}
-                    href={`/#${link.sectionId}`}
-                    aria-current={isActive ? 'location' : undefined}
-                    onClick={(e) => handleNavClick(e, link.sectionId)}
+                    key={link.key}
+                    href={href}
+                    aria-current={isActive ? (link.routePath ? 'page' : 'location') : undefined}
+                    onClick={(e) => handleNavClick(e, link)}
                     className={`relative whitespace-nowrap shrink-0 py-1.5 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#111318] ${
                       isActive ? 'text-[#0c2d48] font-bold' : 'text-[#111318]/80 hover:text-[#0c2d48]'
                     }`}
@@ -136,7 +163,7 @@ export function Header({ onOpenContact, onNavigateHome, isEssayPage = false }: H
               <button
                 type="button"
                 onClick={() => onOpenContact('Strategy Call')}
-                className="hidden sm:inline-flex h-[42px] items-center justify-center rounded-full bg-[#111318] px-6 text-[13.5px] font-semibold text-white whitespace-nowrap shrink-0 shadow-[0_6px_18px_-6px_rgba(17,19,24,0.35)] transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#1f242d] hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111318] cursor-pointer"
+                className="hidden sm:inline-flex h-[42px] items-center justify-center rounded-full bg-[#111318] px-5 xl:px-6 text-[13px] xl:text-[13.5px] font-semibold text-white whitespace-nowrap shrink-0 shadow-[0_6px_18px_-6px_rgba(17,19,24,0.35)] transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#1f242d] hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111318] cursor-pointer"
               >
                 Book a Strategy Call
               </button>
@@ -189,13 +216,14 @@ export function Header({ onOpenContact, onNavigateHome, isEssayPage = false }: H
           className="mt-6 flex flex-col gap-2 max-h-[calc(100vh-140px)] overflow-y-auto"
         >
           {NAV_LINKS.map((link) => {
-            const isActive = activeSection === link.sectionId;
+            const isActive = activeSection === link.key;
+            const href = link.routePath ?? `/#${link.sectionId}`;
             return (
               <a
-                key={link.sectionId}
-                href={`/#${link.sectionId}`}
-                aria-current={isActive ? 'location' : undefined}
-                onClick={(e) => handleNavClick(e, link.sectionId)}
+                key={link.key}
+                href={href}
+                aria-current={isActive ? (link.routePath ? 'page' : 'location') : undefined}
+                onClick={(e) => handleNavClick(e, link)}
                 className={`flex min-h-[44px] items-center justify-between rounded-xl px-4 text-[15px] transition-colors ${
                   isActive
                     ? 'bg-[#EDF4F7] font-bold text-[#0c2d48]'

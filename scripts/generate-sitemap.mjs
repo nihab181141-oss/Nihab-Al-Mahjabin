@@ -52,17 +52,20 @@ function extractEssays(portfolioSource) {
 
 export function generateSitemap(rootDir = ROOT_DIR) {
   const portfolioPath = path.join(rootDir, 'src', 'data', 'portfolio.ts');
+  const companiesPath = path.join(rootDir, 'src', 'data', 'companiesHelped.ts');
   const appPath = path.join(rootDir, 'src', 'App.tsx');
   const sitemapPath = path.join(rootDir, 'public', 'sitemap.xml');
 
   const portfolioSource = fs.readFileSync(portfolioPath, 'utf8');
   const portfolioStat = fs.statSync(portfolioPath);
+  const companiesStat = fs.existsSync(companiesPath) ? fs.statSync(companiesPath) : portfolioStat;
   const appStat = fs.existsSync(appPath) ? fs.statSync(appPath) : portfolioStat;
 
   const essays = extractEssays(portfolioSource);
   const latestSourceDate = toIsoDate(
-    new Date(Math.max(portfolioStat.mtimeMs, appStat.mtimeMs))
+    new Date(Math.max(portfolioStat.mtimeMs, companiesStat.mtimeMs, appStat.mtimeMs))
   );
+  const companiesLastMod = toIsoDate(new Date(Math.max(companiesStat.mtimeMs, appStat.mtimeMs)));
   const latestEssayDate = essays.reduce(
     (maxDate, essay) => (essay.isoDate > maxDate ? essay.isoDate : maxDate),
     '2026-09-24'
@@ -82,6 +85,11 @@ export function generateSitemap(rootDir = ROOT_DIR) {
 
   // Primary canonical homepage route (App.tsx: pathname === '/')
   registerUrl('/', homeLastMod, 'weekly', '1.0');
+
+  // Dedicated Companies I Helped page (App.tsx: pathname === '/companies')
+  if (fs.existsSync(companiesPath)) {
+    registerUrl('/companies', companiesLastMod, 'weekly', '0.9');
+  }
 
   // All discovered essay routes (App.tsx: /writing/:slug from ESSAYS)
   for (const essay of essays) {

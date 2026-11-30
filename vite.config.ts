@@ -21,10 +21,12 @@ export default defineConfig(() => {
         configureServer(server) {
           generateSitemap(__dirname);
           const portfolioFile = path.resolve(__dirname, 'src/data/portfolio.ts');
+          const companiesFile = path.resolve(__dirname, 'src/data/companiesHelped.ts');
           if (process.env.DISABLE_HMR !== 'true') {
-            server.watcher.add(portfolioFile);
+            server.watcher.add([portfolioFile, companiesFile]);
             server.watcher.on('change', (changedPath) => {
-              if (path.resolve(changedPath) === portfolioFile) {
+              const resolved = path.resolve(changedPath);
+              if (resolved === portfolioFile || resolved === companiesFile) {
                 generateSitemap(__dirname);
               }
             });
