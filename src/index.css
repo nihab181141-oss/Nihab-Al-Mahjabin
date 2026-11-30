@@ -102,6 +102,14 @@
   );
 }
 
+@utility bg-sky-clouds {
+  background-image: url('/assets/aistudio/file_000000003de48208908714c0dd1fed66_6ed4d764.png');
+  background-image: image-set(
+    url('/assets/aistudio/file_000000003de48208908714c0dd1fed66_6ed4d764.webp') type('image/webp'),
+    url('/assets/aistudio/file_000000003de48208908714c0dd1fed66_6ed4d764.png') type('image/png')
+  );
+}
+
 @utility bg-sky-page-fade {
   background-image: linear-gradient(
     to bottom,

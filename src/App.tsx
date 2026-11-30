@@ -98,7 +98,7 @@ export default function App() {
           aria-hidden="true"
           className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#39A9D5]"
         >
-          <div className="min-h-full w-[114%] aspect-[724/2172] bg-[url('/assets/aistudio/file_000000003de48208908714c0dd1fed66_6ed4d764.png')] bg-cover bg-top bg-no-repeat animate-cloud-drift will-change-transform" />
+          <div className="min-h-full w-[114%] aspect-[724/2172] bg-sky-clouds bg-cover bg-top bg-no-repeat animate-cloud-drift will-change-transform" />
         </div>
 
         {/* Subtle pulsing top-right sun-lit glare */}

@@ -160,6 +160,8 @@ export function Footer({ onOpenContact, onNavigateHome, onNavigateEssay }: Foote
               <img
                 src="/assets/aistudio/nihab-al-mahjabin-icon-color_ca419e31.svg"
                 alt="Nihab Al Mahjabin emblem"
+                loading="lazy"
+                decoding="async"
                 className="h-10 w-10 object-contain"
               />
               <span className="font-[family-name:var(--font-heading)] text-[18px] sm:text-[20px] font-extrabold tracking-tight text-[#111318]">

@@ -3,7 +3,8 @@ import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import {defineConfig} from 'vite';
+import { defineConfig } from 'vite';
+import { generateSitemap } from './scripts/generate-sitemap.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -12,6 +13,24 @@ export default defineConfig(() => {
     plugins: [
       react(),
       tailwindcss(),
+      {
+        name: 'auto-sync-sitemap',
+        buildStart() {
+          generateSitemap(__dirname);
+        },
+        configureServer(server) {
+          generateSitemap(__dirname);
+          const portfolioFile = path.resolve(__dirname, 'src/data/portfolio.ts');
+          if (process.env.DISABLE_HMR !== 'true') {
+            server.watcher.add(portfolioFile);
+            server.watcher.on('change', (changedPath) => {
+              if (path.resolve(changedPath) === portfolioFile) {
+                generateSitemap(__dirname);
+              }
+            });
+          }
+        },
+      },
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.
@@ -26,7 +45,7 @@ export default defineConfig(() => {
           const srcAssets = path.resolve(__dirname, 'src/assets');
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
-            fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
+            fs.cpSync(srcAssets, distAssets, { recursive: true, force: true });
           }
         },
       },
@@ -37,6 +56,7 @@ export default defineConfig(() => {
       },
     },
     build: {
+      target: ['es2020', 'chrome80', 'safari13', 'firefox78'],
       chunkSizeWarningLimit: 1000,
     },
     server: {

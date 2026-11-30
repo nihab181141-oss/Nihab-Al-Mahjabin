@@ -124,6 +124,7 @@ export function Hero({ onOpenContact }: HeroProps) {
                 src={VENTURE_LOGOS.felowWordmark.src}
                 alt={VENTURE_LOGOS.felowWordmark.alt}
                 loading="eager"
+                decoding="async"
                 draggable={false}
                 className="h-16 min-[380px]:h-[74px] w-auto max-w-full object-contain select-none pointer-events-none"
               />
@@ -131,6 +132,7 @@ export function Hero({ onOpenContact }: HeroProps) {
                 src={VENTURE_LOGOS.sableHorizontal.src}
                 alt={VENTURE_LOGOS.sableHorizontal.alt}
                 loading="eager"
+                decoding="async"
                 draggable={false}
                 className="h-14 min-[380px]:h-[68px] w-auto max-w-full object-contain select-none pointer-events-none"
               />
@@ -138,6 +140,7 @@ export function Hero({ onOpenContact }: HeroProps) {
                 src={VENTURE_LOGOS.alJabinWordmark.src}
                 alt={VENTURE_LOGOS.alJabinWordmark.alt}
                 loading="eager"
+                decoding="async"
                 draggable={false}
                 className="h-16 min-[380px]:h-[74px] w-auto max-w-full object-contain select-none pointer-events-none"
               />
@@ -148,6 +151,7 @@ export function Hero({ onOpenContact }: HeroProps) {
                 src={VENTURE_LOGOS.floraxenLabsWordmark.src}
                 alt={VENTURE_LOGOS.floraxenLabsWordmark.alt}
                 loading="eager"
+                decoding="async"
                 draggable={false}
                 className="h-12 min-[380px]:h-14 w-auto max-w-[54%] object-contain select-none pointer-events-none drop-shadow-[0_2px_10px_rgba(17,19,24,0.08)]"
               />
@@ -155,6 +159,7 @@ export function Hero({ onOpenContact }: HeroProps) {
                 src={VENTURE_LOGOS.medprofileWordmark.src}
                 alt={VENTURE_LOGOS.medprofileWordmark.alt}
                 loading="eager"
+                decoding="async"
                 draggable={false}
                 className="h-20 min-[380px]:h-[90px] w-auto max-w-[42%] object-contain select-none pointer-events-none"
               />
@@ -169,28 +174,32 @@ export function Hero({ onOpenContact }: HeroProps) {
               <img
                 src={VENTURE_LOGOS.felowIcon.src}
                 alt=""
-                loading="eager"
+                loading="lazy"
+                decoding="async"
                 draggable={false}
                 className="h-15 min-[380px]:h-[68px] w-auto max-w-full object-contain select-none pointer-events-none"
               />
               <img
                 src={VENTURE_LOGOS.sableColor.src}
                 alt=""
-                loading="eager"
+                loading="lazy"
+                decoding="async"
                 draggable={false}
                 className="h-18 min-[380px]:h-[82px] w-auto max-w-full object-contain select-none pointer-events-none"
               />
               <img
                 src={VENTURE_LOGOS.alJabinIcon.src}
                 alt=""
-                loading="eager"
+                loading="lazy"
+                decoding="async"
                 draggable={false}
                 className="h-15 min-[380px]:h-[68px] w-auto max-w-full object-contain select-none pointer-events-none"
               />
               <img
                 src={VENTURE_LOGOS.floraxenIcon.src}
                 alt=""
-                loading="eager"
+                loading="lazy"
+                decoding="async"
                 draggable={false}
                 className="h-14 min-[380px]:h-[62px] w-auto max-w-full object-contain select-none pointer-events-none drop-shadow-[0_2px_10px_rgba(17,19,24,0.12)]"
               />
@@ -200,21 +209,24 @@ export function Hero({ onOpenContact }: HeroProps) {
               <img
                 src={VENTURE_LOGOS.floraxenLabsWordmark.src}
                 alt=""
-                loading="eager"
+                loading="lazy"
+                decoding="async"
                 draggable={false}
                 className="h-11 min-[380px]:h-13 w-auto max-w-[42%] object-contain select-none pointer-events-none drop-shadow-[0_2px_8px_rgba(17,19,24,0.08)]"
               />
               <img
                 src={VENTURE_LOGOS.alJabinWordmark.src}
                 alt=""
-                loading="eager"
+                loading="lazy"
+                decoding="async"
                 draggable={false}
                 className="h-15 min-[380px]:h-[68px] w-auto max-w-full object-contain select-none pointer-events-none"
               />
               <img
                 src={VENTURE_LOGOS.medprofileSymbol.src}
                 alt=""
-                loading="eager"
+                loading="lazy"
+                decoding="async"
                 draggable={false}
                 className="h-14 min-[380px]:h-16 w-auto max-w-full object-contain select-none pointer-events-none"
               />
@@ -224,28 +236,32 @@ export function Hero({ onOpenContact }: HeroProps) {
               <img
                 src={VENTURE_LOGOS.floraxenLabsIcon.src}
                 alt=""
-                loading="eager"
+                loading="lazy"
+                decoding="async"
                 draggable={false}
                 className="h-14 min-[380px]:h-16 w-auto max-w-full object-contain select-none pointer-events-none drop-shadow-[0_2px_10px_rgba(17,19,24,0.12)]"
               />
               <img
                 src={VENTURE_LOGOS.alJabinWordmark.src}
                 alt=""
-                loading="eager"
+                loading="lazy"
+                decoding="async"
                 draggable={false}
                 className="h-14 min-[380px]:h-16 w-auto max-w-full object-contain select-none pointer-events-none"
               />
               <img
                 src={VENTURE_LOGOS.felowWordmark.src}
                 alt=""
-                loading="eager"
+                loading="lazy"
+                decoding="async"
                 draggable={false}
                 className="h-15 min-[380px]:h-[68px] w-auto max-w-full object-contain select-none pointer-events-none"
               />
               <img
                 src={VENTURE_LOGOS.alJabinIcon.src}
                 alt=""
-                loading="eager"
+                loading="lazy"
+                decoding="async"
                 draggable={false}
                 className="h-14 min-[380px]:h-16 w-auto max-w-full object-contain select-none pointer-events-none"
               />
@@ -255,14 +271,16 @@ export function Hero({ onOpenContact }: HeroProps) {
               <img
                 src={VENTURE_LOGOS.sableIcon.src}
                 alt=""
-                loading="eager"
+                loading="lazy"
+                decoding="async"
                 draggable={false}
                 className="h-[72px] min-[380px]:h-[84px] w-auto max-w-full object-contain select-none pointer-events-none"
               />
               <img
                 src={VENTURE_LOGOS.medprofileWordmark.src}
                 alt=""
-                loading="eager"
+                loading="lazy"
+                decoding="async"
                 draggable={false}
                 className="h-[68px] min-[380px]:h-[80px] w-auto max-w-full object-contain select-none pointer-events-none"
               />
@@ -283,6 +301,7 @@ export function Hero({ onOpenContact }: HeroProps) {
                   src={logo.src}
                   alt={logo.alt}
                   loading="eager"
+                  decoding="async"
                   draggable={false}
                   className={`w-auto max-w-full object-contain select-none pointer-events-none ${logo.tierOneClass}`}
                 />
@@ -300,7 +319,8 @@ export function Hero({ onOpenContact }: HeroProps) {
                   <img
                     src={logo.src}
                     alt=""
-                    loading="eager"
+                    loading="lazy"
+                    decoding="async"
                     draggable={false}
                     className={`w-auto max-w-full object-contain select-none pointer-events-none ${logo.tierTwoClass}`}
                   />
@@ -314,7 +334,8 @@ export function Hero({ onOpenContact }: HeroProps) {
                   <img
                     src={logo.src}
                     alt=""
-                    loading="eager"
+                    loading="lazy"
+                    decoding="async"
                     draggable={false}
                     className={`w-auto max-w-full object-contain select-none pointer-events-none ${logo.tierTwoClass}`}
                   />

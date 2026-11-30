@@ -129,6 +129,7 @@ export function FeaturedProjects({}: FeaturedProjectsProps) {
                         alt={`${proj.title} live website preview`}
                         loading="lazy"
                         decoding="async"
+                        referrerPolicy="no-referrer"
                         onError={() => handleImageError(proj.title)}
                         className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                       />
