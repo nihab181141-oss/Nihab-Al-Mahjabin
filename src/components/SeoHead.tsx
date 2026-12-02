@@ -4,7 +4,6 @@ import {
   EssayArticle,
   FEATURED_PROJECTS,
   GITHUB_URL,
-  PROFILE_SEO_IMAGE,
   SITE_URL,
 } from '../data/portfolio';
 
@@ -42,8 +41,6 @@ function buildStructuredDataGraph(
   const cleanBase = SITE_URL.replace(/\/$/, '');
   const personId = `${cleanBase}/#person`;
   const websiteId = `${cleanBase}/#website`;
-  const profileImageUrl = `${cleanBase}${PROFILE_SEO_IMAGE.path}`;
-  const personImageId = `${cleanBase}/#person-image`;
 
   const organizationEntities = FEATURED_PROJECTS.map((venture) => ({
     '@type': 'Organization',
@@ -72,7 +69,7 @@ function buildStructuredDataGraph(
       name: BRAND.name,
       alternateName: ['Nihab', 'Nihab Mahjabin'],
       url: `${cleanBase}/`,
-      image: profileImageUrl,
+      image: `${cleanBase}/og-image.png`,
       email: `mailto:${BRAND.email}`,
       jobTitle: 'Founder, CEO & Software Architect',
       description:
@@ -110,16 +107,6 @@ function buildStructuredDataGraph(
       isPartOf: { '@id': websiteId },
       about: { '@id': personId },
       mainEntity: article ? { '@id': `${canonicalUrl}#article` } : { '@id': personId },
-      thumbnailUrl: profileImageUrl,
-      primaryImageOfPage: {
-        '@type': 'ImageObject',
-        '@id': personImageId,
-        url: profileImageUrl,
-        contentUrl: profileImageUrl,
-        width: PROFILE_SEO_IMAGE.width,
-        height: PROFILE_SEO_IMAGE.height,
-        caption: BRAND.name,
-      },
       inLanguage: 'en',
     },
   ];
@@ -185,7 +172,6 @@ export function SeoHead({
     const cleanBase = SITE_URL.replace(/\/$/, '');
     const normalizedPath = path === '/' ? '/' : `/${path.replace(/^\/+/, '')}`;
     const canonicalUrl = `${cleanBase}${normalizedPath}`;
-    const seoImageUrl = `${cleanBase}${PROFILE_SEO_IMAGE.path}`;
 
     document.title = title;
     setMetaTag('meta[name="description"]', 'name', 'description', description);
@@ -193,14 +179,8 @@ export function SeoHead({
     setMetaTag('meta[property="og:title"]', 'property', 'og:title', title);
     setMetaTag('meta[property="og:description"]', 'property', 'og:description', description);
     setMetaTag('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
-    setMetaTag('meta[property="og:image"]', 'property', 'og:image', seoImageUrl);
-    setMetaTag('meta[property="og:image:secure_url"]', 'property', 'og:image:secure_url', seoImageUrl);
-    setMetaTag('meta[property="og:image:type"]', 'property', 'og:image:type', PROFILE_SEO_IMAGE.type);
-    setMetaTag('meta[property="og:image:width"]', 'property', 'og:image:width', String(PROFILE_SEO_IMAGE.width));
-    setMetaTag('meta[property="og:image:height"]', 'property', 'og:image:height', String(PROFILE_SEO_IMAGE.height));
     setMetaTag('meta[name="twitter:title"]', 'name', 'twitter:title', title);
     setMetaTag('meta[name="twitter:description"]', 'name', 'twitter:description', description);
-    setMetaTag('meta[name="twitter:image"]', 'name', 'twitter:image', seoImageUrl);
 
     let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!canonical) {

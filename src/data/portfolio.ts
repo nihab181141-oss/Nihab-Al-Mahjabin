@@ -65,13 +65,6 @@ export const SITE_URL =
 
 export const GITHUB_URL = 'https://github.com/nihab181141-oss';
 
-export const PROFILE_SEO_IMAGE = {
-  path: '/assets/aistudio/file_0000000038b08212b6678944548cb81c_02611a23.png',
-  width: 1199,
-  height: 1312,
-  type: 'image/png',
-} as const;
-
 export const BRAND = {
   name: 'Nihab Al Mahjabin',
   email: 'nihabalmahjabin@gmail.com',
