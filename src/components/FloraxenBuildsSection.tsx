@@ -13,6 +13,16 @@ export function FloraxenBuildsSection({
     onNavigateFloraxenBuilds();
   };
 
+  const handlePrefetchPreviews = () => {
+    if (typeof window === 'undefined') return;
+    FLORAXEN_BUILDS.slice(0, 6).forEach((item) => {
+      if (!item.previewImage) return;
+      const img = new Image();
+      img.decoding = 'async';
+      img.src = item.previewImage;
+    });
+  };
+
   return (
     <section
       id="floraxen-builds"
@@ -23,6 +33,8 @@ export function FloraxenBuildsSection({
         <a
           href="/floraxen-labs"
           onClick={handleNavigate}
+          onMouseEnter={handlePrefetchPreviews}
+          onFocus={handlePrefetchPreviews}
           className="group inline-flex flex-col items-center gap-3 rounded-2xl px-4 py-3 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0c2d48]"
         >
           <img

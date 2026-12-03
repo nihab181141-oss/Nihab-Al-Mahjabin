@@ -128,7 +128,10 @@ export function FloraxenBuildsPage({
                         <img
                           src={screenshotUrl}
                           alt={`${build.title} live web preview`}
-                          loading={idx < 6 ? 'eager' : 'lazy'}
+                          width={800}
+                          height={500}
+                          loading={idx < 9 ? 'eager' : 'lazy'}
+                          fetchPriority={idx < 3 ? 'high' : 'auto'}
                           decoding="async"
                           referrerPolicy="no-referrer"
                           onError={() => handleImageError(build.id)}

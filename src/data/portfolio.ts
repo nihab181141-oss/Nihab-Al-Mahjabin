@@ -16,6 +16,7 @@ export interface FeaturedVenture {
   techStack: string[];
   url: string;
   logoSrc: string;
+  previewImage?: string;
 }
 
 export interface OpenSourceItem {
@@ -168,6 +169,7 @@ export const FEATURED_PROJECTS: FeaturedVenture[] = [
     techStack: ['React', 'TypeScript', 'Tailwind CSS'],
     url: 'https://felow-webstar.vercel.app/',
     logoSrc: '/assets/aistudio/felow-webstar-wordmark-color_a106cae2.svg',
+    previewImage: '/assets/previews/venture-felow-webstar.webp',
   },
   {
     title: 'SABLE (Sable for CV)',
@@ -179,6 +181,7 @@ export const FEATURED_PROJECTS: FeaturedVenture[] = [
     techStack: ['React', 'AI Workflows', 'Netlify'],
     url: 'https://sable-for-cv.netlify.app/',
     logoSrc: '/assets/aistudio/sable-horizontal-color_b501b6d2.svg',
+    previewImage: '/assets/previews/venture-sable.webp',
   },
   {
     title: 'Al Jabin Publications',
@@ -190,6 +193,7 @@ export const FEATURED_PROJECTS: FeaturedVenture[] = [
     techStack: ['Next.js', 'TypeScript', 'Editorial UX'],
     url: 'https://al-jabin-publications.vercel.app/',
     logoSrc: '/assets/aistudio/al-jabin-publications-wordmark-color_968ade48.svg',
+    previewImage: '/assets/previews/venture-al-jabin-publications.webp',
   },
   {
     title: 'Floraxen Labs',
@@ -201,6 +205,7 @@ export const FEATURED_PROJECTS: FeaturedVenture[] = [
     techStack: ['React', 'Node.js', 'AI Systems'],
     url: 'https://floraxen-labs.vercel.app',
     logoSrc: '/assets/aistudio/floraxen-labs-wordmark-color_f01dc89e.svg',
+    previewImage: '/assets/previews/venture-floraxen-labs.webp',
   },
   {
     title: 'Lumora Studio',
@@ -212,6 +217,7 @@ export const FEATURED_PROJECTS: FeaturedVenture[] = [
     techStack: ['Figma', 'Design Systems', 'Frontend'],
     url: 'https://lumorastudio-two.vercel.app',
     logoSrc: '/assets/aistudio/floraxen-icon_31ae2c7f.svg',
+    previewImage: '/assets/previews/venture-lumora-studio.webp',
   },
   {
     title: 'MedProfile Bangladesh',
@@ -223,6 +229,7 @@ export const FEATURED_PROJECTS: FeaturedVenture[] = [
     techStack: ['React', 'TypeScript', 'SEO Architecture'],
     url: 'https://medprofile-bangladesh.vercel.app',
     logoSrc: '/assets/aistudio/medprofile-wordmark_db23a687.svg',
+    previewImage: '/assets/previews/venture-medprofile-bangladesh.webp',
   },
 ];
 

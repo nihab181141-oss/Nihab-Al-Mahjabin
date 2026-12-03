@@ -46,7 +46,9 @@ export function FeaturedProjects({ onNavigateFloraxenBuilds }: FeaturedProjectsP
 
       <div className="mt-14 glass-card-sheen rounded-[28px] border border-white/20 bg-white/10 backdrop-blur-md px-4 sm:px-8 shadow-[0_18px_44px_-24px_rgba(12,45,72,0.25)] divide-y divide-white/20">
         {FEATURED_PROJECTS.map((proj, idx) => {
-          const screenshotUrl = `https://api.microlink.io/?url=${encodeURIComponent(proj.url)}&screenshot=true&meta=false&embed=screenshot.url`;
+          const screenshotUrl =
+            proj.previewImage ||
+            `https://api.microlink.io/?url=${encodeURIComponent(proj.url)}&screenshot=true&meta=false&embed=screenshot.url`;
           const hasError = imageErrors[proj.title];
 
           return (
@@ -137,12 +139,14 @@ export function FeaturedProjects({ onNavigateFloraxenBuilds }: FeaturedProjectsP
                   </div>
 
                   {/* Browser Viewport Frame */}
-                  <div className="relative aspect-[16/10] w-full bg-[#F8FAFC] overflow-hidden flex items-center justify-center">
+                  <div className="relative aspect-[16/10] w-full bg-[#EDF4F7] overflow-hidden flex items-center justify-center">
                     {!hasError ? (
                       <img
                         src={screenshotUrl}
                         alt={`${proj.title} live website preview`}
-                        loading="lazy"
+                        width={800}
+                        height={500}
+                        loading={idx < 2 ? 'eager' : 'lazy'}
                         decoding="async"
                         referrerPolicy="no-referrer"
                         onError={() => handleImageError(proj.title)}
