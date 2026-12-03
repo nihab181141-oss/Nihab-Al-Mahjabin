@@ -112,9 +112,17 @@ interface FooterProps {
   onOpenContact: (topic?: string) => void;
   onNavigateHome: (sectionId?: string) => void;
   onNavigateEssay: (slug: string) => void;
+  onNavigateCompanies: () => void;
+  onNavigateFloraxenBuilds: () => void;
 }
 
-export function Footer({ onOpenContact, onNavigateHome, onNavigateEssay }: FooterProps) {
+export function Footer({
+  onOpenContact,
+  onNavigateHome,
+  onNavigateEssay,
+  onNavigateCompanies,
+  onNavigateFloraxenBuilds,
+}: FooterProps) {
   const handleScrollTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -227,6 +235,30 @@ export function Footer({ onOpenContact, onNavigateHome, onNavigateEssay }: Foote
               </li>
               <li>
                 <a
+                  href="/companies"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigateCompanies();
+                  }}
+                  className="transition-colors hover:text-[#111318]"
+                >
+                  Companies I Helped
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/floraxen-labs"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigateFloraxenBuilds();
+                  }}
+                  className="transition-colors hover:text-[#111318]"
+                >
+                  Things I Have Built with Floraxen Labs
+                </a>
+              </li>
+              <li>
+                <a
                   href="/#contact"
                   onClick={(e) => {
                     e.preventDefault();
@@ -284,8 +316,23 @@ export function Footer({ onOpenContact, onNavigateHome, onNavigateEssay }: Foote
             </p>
             <ul className="mt-4 space-y-3 text-[14px] text-[#687580]">
               <li>
-                <span className="font-medium text-[#111318]">Floraxen Labs &amp; Lumora Studio</span>
-                <p className="text-[12px] text-[#687580]/80">Software studio &amp; product design</p>
+                <a
+                  href="/floraxen-labs"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigateFloraxenBuilds();
+                  }}
+                  className="group block transition-colors"
+                >
+                  <span className="font-medium text-[#111318] group-hover:text-[#0c2d48] group-hover:underline underline-offset-4">
+                    Things I Have Built with Floraxen Labs ↗
+                  </span>
+                  <p className="text-[12px] text-[#687580]/80">Software studio &amp; product builds</p>
+                </a>
+              </li>
+              <li>
+                <span className="font-medium text-[#111318]">Lumora Studio</span>
+                <p className="text-[12px] text-[#687580]/80">Brand identities &amp; product design</p>
               </li>
               <li>
                 <span className="font-medium text-[#111318]">Al Jabin Publications</span>

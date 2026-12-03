@@ -6,9 +6,10 @@ import { FadeIn } from './EditorialMotion';
 
 interface FeaturedProjectsProps {
   onOpenContact?: (topic?: string) => void;
+  onNavigateFloraxenBuilds?: () => void;
 }
 
-export function FeaturedProjects({}: FeaturedProjectsProps) {
+export function FeaturedProjects({ onNavigateFloraxenBuilds }: FeaturedProjectsProps) {
   const [imageErrors, setImageErrors] = useState<Record<string, boolean>>({});
 
   const handleImageError = (title: string) => {
@@ -85,7 +86,7 @@ export function FeaturedProjects({}: FeaturedProjectsProps) {
                   <strong className="font-bold text-[#0c2d48]">Solution:</strong> {proj.solution}
                 </p>
 
-                <div className="mt-5">
+                <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2.5">
                   <a
                     href={proj.url}
                     target="_blank"
@@ -96,6 +97,20 @@ export function FeaturedProjects({}: FeaturedProjectsProps) {
                     <span className="break-all sm:break-normal">{proj.url}</span>
                     <ArrowUpRight className="h-4 w-4 shrink-0 opacity-80" aria-hidden="true" />
                   </a>
+
+                  {proj.title === 'Floraxen Labs' && onNavigateFloraxenBuilds && (
+                    <a
+                      href="/floraxen-labs"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onNavigateFloraxenBuilds();
+                      }}
+                      className="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#111318] hover:text-[#0c2d48] hover:underline underline-offset-4"
+                    >
+                      <span>Things I Have Built with Floraxen Labs</span>
+                      <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    </a>
+                  )}
                 </div>
               </div>
 

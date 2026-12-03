@@ -7,13 +7,16 @@ interface HeaderProps {
   onOpenContact: (topic?: string) => void;
   onNavigateHome: (sectionId?: string) => void;
   onNavigateCompanies: () => void;
+  onNavigateFloraxenBuilds: () => void;
   isEssayPage?: boolean;
   isCompaniesPage?: boolean;
+  isFloraxenBuildsPage?: boolean;
 }
 
 interface NavLinkItem {
   key: string;
   label: string;
+  mobileLabel?: string;
   sectionId?: string;
   routePath?: string;
 }
@@ -25,25 +28,44 @@ const NAV_LINKS: NavLinkItem[] = [
   { key: 'experience', label: 'Experience', sectionId: 'experience' },
   { key: 'writing', label: 'Writing', sectionId: 'writing' },
   { key: 'companies', label: 'Companies I Helped', routePath: '/companies' },
+  {
+    key: 'floraxen-labs',
+    label: 'Floraxen Labs',
+    mobileLabel: 'Things I Have Built with Floraxen Labs',
+    routePath: '/floraxen-labs',
+  },
 ];
 
 export function Header({
   onOpenContact,
   onNavigateHome,
   onNavigateCompanies,
+  onNavigateFloraxenBuilds,
   isEssayPage = false,
   isCompaniesPage = false,
+  isFloraxenBuildsPage = false,
 }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState<string | null>(
-    isCompaniesPage ? 'companies' : isEssayPage ? 'writing' : null
+    isFloraxenBuildsPage
+      ? 'floraxen-labs'
+      : isCompaniesPage
+        ? 'companies'
+        : isEssayPage
+          ? 'writing'
+          : null
   );
 
   useEffect(() => {
     const updateHeaderState = () => {
       const y = window.scrollY;
       setScrolled(y > 20);
+
+      if (isFloraxenBuildsPage) {
+        setActiveSection('floraxen-labs');
+        return;
+      }
 
       if (isCompaniesPage) {
         setActiveSection('companies');
@@ -84,13 +106,17 @@ export function Header({
       window.removeEventListener('scroll', updateHeaderState);
       window.removeEventListener('resize', updateHeaderState);
     };
-  }, [isEssayPage, isCompaniesPage]);
+  }, [isEssayPage, isCompaniesPage, isFloraxenBuildsPage]);
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, link?: NavLinkItem) => {
     e.preventDefault();
     setMobileOpen(false);
     if (link?.routePath === '/companies') {
       onNavigateCompanies();
+      return;
+    }
+    if (link?.routePath === '/floraxen-labs') {
+      onNavigateFloraxenBuilds();
       return;
     }
     onNavigateHome(link?.sectionId);
@@ -101,8 +127,8 @@ export function Header({
       <header
         className={`sticky top-0 z-40 w-full transition-all duration-200 ${
           scrolled
-            ? 'border-b border-white/35 bg-white/25 backdrop-blur-md shadow-[0_12px_32px_-16px_rgba(12,45,72,0.28)] px-5 py-2.5 sm:px-7 lg:px-8 xl:px-10'
-            : 'px-5 pt-5 sm:px-7 sm:pt-6 lg:px-8 xl:px-10'
+            ? 'border-b border-white/35 bg-white/25 backdrop-blur-md shadow-[0_12px_32px_-16px_rgba(12,45,72,0.28)] px-5 py-2.5 sm:px-7 xl:px-10'
+            : 'px-5 pt-5 sm:px-7 sm:pt-6 xl:px-10'
         }`}
       >
         <div
@@ -110,7 +136,7 @@ export function Header({
             scrolled ? '' : 'border-b border-[#111318]/10 pb-4'
           }`}
         >
-          <div className="flex h-13 items-center justify-between gap-4 xl:gap-6">
+          <div className="flex h-13 items-center justify-between gap-4 xl:gap-5">
             <a
               href="/"
               onClick={(e) => handleNavClick(e)}
@@ -130,7 +156,7 @@ export function Header({
 
             <nav
               aria-label="Primary navigation"
-              className="hidden lg:flex items-center gap-4 xl:gap-6 text-[13px] xl:text-[14px] font-semibold"
+              className="hidden xl:flex items-center gap-5 text-[13.5px] font-semibold"
             >
               {NAV_LINKS.map((link) => {
                 const isActive = activeSection === link.key;
@@ -139,6 +165,8 @@ export function Header({
                   <a
                     key={link.key}
                     href={href}
+                    title={link.mobileLabel ?? link.label}
+                    aria-label={link.mobileLabel ?? link.label}
                     aria-current={isActive ? (link.routePath ? 'page' : 'location') : undefined}
                     onClick={(e) => handleNavClick(e, link)}
                     className={`relative whitespace-nowrap shrink-0 py-1.5 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#111318] ${
@@ -173,7 +201,7 @@ export function Header({
                 onClick={() => setMobileOpen(true)}
                 aria-expanded={mobileOpen}
                 aria-label="Open navigation menu"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full text-[#111318] transition-colors hover:bg-black/5 lg:hidden cursor-pointer"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full text-[#111318] transition-colors hover:bg-black/5 xl:hidden cursor-pointer"
               >
                 <Menu className="h-5 w-5" />
               </button>
@@ -186,14 +214,14 @@ export function Header({
       {mobileOpen && (
         <div
           aria-hidden="true"
-          className="fixed inset-0 z-50 bg-[#111318]/40 backdrop-blur-xs transition-opacity lg:hidden"
+          className="fixed inset-0 z-50 bg-[#111318]/40 backdrop-blur-xs transition-opacity xl:hidden"
           onClick={() => setMobileOpen(false)}
         />
       )}
 
       {/* Slide-in Drawer from Right */}
       <div
-        className={`fixed inset-y-0 right-0 z-50 w-full max-w-xs bg-white p-6 shadow-2xl transition-transform duration-300 ease-out lg:hidden ${
+        className={`fixed inset-y-0 right-0 z-50 w-full max-w-xs bg-white p-6 shadow-2xl transition-transform duration-300 ease-out xl:hidden ${
           mobileOpen ? 'translate-x-0' : 'translate-x-full'
         }`}
       >
@@ -224,14 +252,14 @@ export function Header({
                 href={href}
                 aria-current={isActive ? (link.routePath ? 'page' : 'location') : undefined}
                 onClick={(e) => handleNavClick(e, link)}
-                className={`flex min-h-[44px] items-center justify-between rounded-xl px-4 text-[15px] transition-colors ${
+                className={`flex min-h-[44px] items-center justify-between gap-3 rounded-xl px-4 py-2.5 text-[15px] transition-colors ${
                   isActive
                     ? 'bg-[#EDF4F7] font-bold text-[#0c2d48]'
                     : 'font-medium text-[#111318] hover:bg-[#EDF4F7]'
                 }`}
               >
-                <span>{link.label}</span>
-                {isActive && <span className="h-2 w-2 rounded-full bg-[#39A9D5]" aria-hidden="true" />}
+                <span>{link.mobileLabel ?? link.label}</span>
+                {isActive && <span className="h-2 w-2 shrink-0 rounded-full bg-[#39A9D5]" aria-hidden="true" />}
               </a>
             );
           })}

@@ -22,11 +22,16 @@ export default defineConfig(() => {
           generateSitemap(__dirname);
           const portfolioFile = path.resolve(__dirname, 'src/data/portfolio.ts');
           const companiesFile = path.resolve(__dirname, 'src/data/companiesHelped.ts');
+          const floraxenFile = path.resolve(__dirname, 'src/data/floraxenBuilds.ts');
           if (process.env.DISABLE_HMR !== 'true') {
-            server.watcher.add([portfolioFile, companiesFile]);
+            server.watcher.add([portfolioFile, companiesFile, floraxenFile]);
             server.watcher.on('change', (changedPath) => {
               const resolved = path.resolve(changedPath);
-              if (resolved === portfolioFile || resolved === companiesFile) {
+              if (
+                resolved === portfolioFile ||
+                resolved === companiesFile ||
+                resolved === floraxenFile
+              ) {
                 generateSitemap(__dirname);
               }
             });

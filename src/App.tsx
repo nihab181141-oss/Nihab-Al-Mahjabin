@@ -12,6 +12,8 @@ import { ContactModal } from './components/ContactModal';
 import { ContactSection } from './components/ContactSection';
 import { EssayPage } from './components/EssayPage';
 import { FeaturedProjects } from './components/FeaturedProjects';
+import { FloraxenBuildsPage } from './components/FloraxenBuildsPage';
+import { FloraxenBuildsSection } from './components/FloraxenBuildsSection';
 import { Footer } from './components/Footer';
 import { FounderBento } from './components/FounderBento';
 import { Header } from './components/Header';
@@ -86,12 +88,22 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
+  const handleNavigateFloraxenBuilds = useCallback(() => {
+    if (window.location.pathname !== '/floraxen-labs') {
+      window.history.pushState({}, '', '/floraxen-labs');
+      setPathname('/floraxen-labs');
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
   const normalizedPath = pathname === '/' ? '/' : pathname.replace(/\/+$/, '') || '/';
   const activeSlug = getEssaySlugFromPath(normalizedPath);
   const activeEssay = activeSlug ? ESSAYS.find((item) => item.slug === activeSlug) : undefined;
   const isCompaniesPage = normalizedPath === '/companies';
+  const isFloraxenBuildsPage =
+    normalizedPath === '/floraxen-labs' || normalizedPath === '/things-built-with-floraxen-labs';
   const isHomeRoute = normalizedPath === '/';
-  const isNotFound = !isHomeRoute && !isCompaniesPage && !activeEssay;
+  const isNotFound = !isHomeRoute && !isCompaniesPage && !isFloraxenBuildsPage && !activeEssay;
 
   return (
     <MotionConfig reducedMotion="user">
@@ -124,8 +136,10 @@ export default function App() {
             onOpenContact={handleOpenContact}
             onNavigateHome={handleNavigateHome}
             onNavigateCompanies={handleNavigateCompanies}
+            onNavigateFloraxenBuilds={handleNavigateFloraxenBuilds}
             isEssayPage={Boolean(activeEssay)}
             isCompaniesPage={isCompaniesPage}
+            isFloraxenBuildsPage={isFloraxenBuildsPage}
           />
 
           {activeEssay ? (
@@ -137,6 +151,11 @@ export default function App() {
             />
           ) : isCompaniesPage ? (
             <CompaniesPage />
+          ) : isFloraxenBuildsPage ? (
+            <FloraxenBuildsPage
+              onNavigateHome={handleNavigateHome}
+              onOpenContact={handleOpenContact}
+            />
           ) : isNotFound ? (
             <NotFoundPage
               pathname={pathname}
@@ -157,11 +176,16 @@ export default function App() {
 
                 <CompaniesHelpedSection onNavigateCompanies={handleNavigateCompanies} />
 
+                <FloraxenBuildsSection onNavigateFloraxenBuilds={handleNavigateFloraxenBuilds} />
+
                 <SectionBarrier index="01" label="Founder Story & Capabilities" tone="white" />
                 <FounderBento />
 
                 <SectionBarrier index="02" label="Featured Ventures" tone="sky" />
-                <FeaturedProjects onOpenContact={handleOpenContact} />
+                <FeaturedProjects
+                  onOpenContact={handleOpenContact}
+                  onNavigateFloraxenBuilds={handleNavigateFloraxenBuilds}
+                />
 
                 <SectionBarrier index="03" label="Open Source & Tooling" tone="white" />
                 <ThingsBuilt />
@@ -182,6 +206,8 @@ export default function App() {
             onOpenContact={handleOpenContact}
             onNavigateHome={handleNavigateHome}
             onNavigateEssay={handleNavigateEssay}
+            onNavigateCompanies={handleNavigateCompanies}
+            onNavigateFloraxenBuilds={handleNavigateFloraxenBuilds}
           />
         </div>
 
