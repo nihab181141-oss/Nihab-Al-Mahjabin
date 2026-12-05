@@ -1,9 +1,9 @@
 import { ArrowLeft, ArrowUpRight, ExternalLink, Globe } from 'lucide-react';
 import { motion } from 'motion/react';
-import { useState } from 'react';
 import { FLORAXEN_BUILDS } from '../data/floraxenBuilds';
 import { BRAND } from '../data/portfolio';
 import { FadeIn } from './EditorialMotion';
+import { LiveWebPreview } from './LiveWebPreview';
 import { SeoHead } from './SeoHead';
 
 interface FloraxenBuildsPageProps {
@@ -15,11 +15,6 @@ export function FloraxenBuildsPage({
   onNavigateHome,
   onOpenContact,
 }: FloraxenBuildsPageProps) {
-  const [imageErrors, setImageErrors] = useState<Record<string, boolean>>({});
-
-  const handleImageError = (id: string) => {
-    setImageErrors((prev) => ({ ...prev, [id]: true }));
-  };
 
   return (
     <>
@@ -85,10 +80,6 @@ export function FloraxenBuildsPage({
         {FLORAXEN_BUILDS.length > 0 ? (
           <div className="mt-14 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
             {FLORAXEN_BUILDS.map((build, idx) => {
-              const screenshotUrl =
-                build.previewImage ||
-                `https://api.microlink.io/?url=${encodeURIComponent(build.url)}&screenshot=true&meta=false&embed=screenshot.url`;
-              const hasError = imageErrors[build.id];
               const displayHost = build.url.replace(/^https?:\/\//, '').replace(/\/$/, '');
 
               return (
@@ -123,38 +114,14 @@ export function FloraxenBuildsPage({
                       <ExternalLink className="h-3.5 w-3.5 text-[#475569]" aria-hidden="true" />
                     </div>
 
-                    <div className="relative aspect-[16/10] w-full bg-[#EDF4F7] overflow-hidden flex items-center justify-center">
-                      {!hasError ? (
-                        <img
-                          src={screenshotUrl}
-                          alt={`${build.title} live web preview`}
-                          width={800}
-                          height={500}
-                          loading={idx < 9 ? 'eager' : 'lazy'}
-                          fetchPriority={idx < 3 ? 'high' : 'auto'}
-                          decoding="async"
-                          referrerPolicy="no-referrer"
-                          onError={() => handleImageError(build.id)}
-                          className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                        />
-                      ) : (
-                        <div className="flex flex-col items-center justify-center p-6 text-center gap-2">
-                          {build.fallbackLogoPath && (
-                            <img
-                              src={build.fallbackLogoPath}
-                              alt=""
-                              className="h-12 w-auto max-w-[140px] object-contain"
-                            />
-                          )}
-                          <span className="font-[family-name:var(--font-heading)] text-[15px] font-bold text-[#111318]">
-                            {build.title}
-                          </span>
-                          <span className="text-[12px] text-[#687580]">
-                            Click to open live website →
-                          </span>
-                        </div>
-                      )}
-                    </div>
+                    <LiveWebPreview
+                      title={build.title}
+                      url={build.url}
+                      posterSrc={build.previewImage}
+                      fallbackLogoPath={build.fallbackLogoPath}
+                      allowLiveIframe
+                      eager={idx < 6}
+                    />
                   </a>
 
                   <div className="mt-4 flex flex-1 flex-col justify-between px-1 pb-1">

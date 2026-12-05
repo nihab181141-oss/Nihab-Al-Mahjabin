@@ -17,6 +17,7 @@ export interface FeaturedVenture {
   url: string;
   logoSrc: string;
   previewImage?: string;
+  allowLiveIframe?: boolean;
 }
 
 export interface OpenSourceItem {
@@ -170,6 +171,7 @@ export const FEATURED_PROJECTS: FeaturedVenture[] = [
     url: 'https://felow-webstar.vercel.app/',
     logoSrc: '/assets/aistudio/felow-webstar-wordmark-color_a106cae2.svg',
     previewImage: '/assets/previews/venture-felow-webstar.webp',
+    allowLiveIframe: false,
   },
   {
     title: 'SABLE (Sable for CV)',
@@ -182,6 +184,7 @@ export const FEATURED_PROJECTS: FeaturedVenture[] = [
     url: 'https://sable-for-cv.netlify.app/',
     logoSrc: '/assets/aistudio/sable-horizontal-color_b501b6d2.svg',
     previewImage: '/assets/previews/venture-sable.webp',
+    allowLiveIframe: false,
   },
   {
     title: 'Al Jabin Publications',
@@ -194,6 +197,7 @@ export const FEATURED_PROJECTS: FeaturedVenture[] = [
     url: 'https://al-jabin-publications.vercel.app/',
     logoSrc: '/assets/aistudio/al-jabin-publications-wordmark-color_968ade48.svg',
     previewImage: '/assets/previews/venture-al-jabin-publications.webp',
+    allowLiveIframe: true,
   },
   {
     title: 'Floraxen Labs',
@@ -206,6 +210,7 @@ export const FEATURED_PROJECTS: FeaturedVenture[] = [
     url: 'https://floraxen-labs.vercel.app',
     logoSrc: '/assets/aistudio/floraxen-labs-wordmark-color_f01dc89e.svg',
     previewImage: '/assets/previews/venture-floraxen-labs.webp',
+    allowLiveIframe: false,
   },
   {
     title: 'Lumora Studio',
@@ -218,6 +223,7 @@ export const FEATURED_PROJECTS: FeaturedVenture[] = [
     url: 'https://lumorastudio-two.vercel.app',
     logoSrc: '/assets/aistudio/floraxen-icon_31ae2c7f.svg',
     previewImage: '/assets/previews/venture-lumora-studio.webp',
+    allowLiveIframe: true,
   },
   {
     title: 'MedProfile Bangladesh',
@@ -230,6 +236,7 @@ export const FEATURED_PROJECTS: FeaturedVenture[] = [
     url: 'https://medprofile-bangladesh.vercel.app',
     logoSrc: '/assets/aistudio/medprofile-wordmark_db23a687.svg',
     previewImage: '/assets/previews/venture-medprofile-bangladesh.webp',
+    allowLiveIframe: true,
   },
 ];
 
