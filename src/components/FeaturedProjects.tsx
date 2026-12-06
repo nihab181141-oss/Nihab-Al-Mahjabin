@@ -34,7 +34,7 @@ export function FeaturedProjects({ onNavigateFloraxenBuilds }: FeaturedProjectsP
           </h2>
         </div>
         <p className="max-w-md text-[15px] leading-[1.72] font-medium text-[#111318]/80 sm:text-[15.5px] sm:leading-[1.75]">
-          Six independent digital products addressing education, career tooling, healthcare identity, publishing, and software delivery.
+          Seven independent ventures and digital products addressing education, career tooling, healthcare identity, publishing, and software delivery.
         </p>
       </FadeIn>
 
@@ -131,6 +131,7 @@ export function FeaturedProjects({ onNavigateFloraxenBuilds }: FeaturedProjectsP
                   title={proj.title}
                   url={proj.url}
                   posterSrc={proj.previewImage}
+                  fallbackLogoPath={proj.logoSrc}
                   allowLiveIframe={proj.allowLiveIframe !== false}
                   eager={idx < 2}
                 />

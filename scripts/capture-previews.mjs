@@ -16,6 +16,7 @@ const TARGETS = [
   { id: 'venture-floraxen-labs', url: 'https://floraxen-labs.vercel.app' },
   { id: 'venture-lumora-studio', url: 'https://lumorastudio-two.vercel.app' },
   { id: 'venture-medprofile-bangladesh', url: 'https://medprofile-bangladesh.vercel.app' },
+  { id: 'venture-al-jabin-corporation', url: 'https://aljabincorporation-psi.vercel.app/' },
 
   // Things I Have Built with Floraxen Labs (/floraxen-labs)
   { id: 'pixel-bites', url: 'https://pixelbites-website.vercel.app/' },

@@ -238,6 +238,19 @@ export const FEATURED_PROJECTS: FeaturedVenture[] = [
     previewImage: '/assets/previews/venture-medprofile-bangladesh.webp',
     allowLiveIframe: true,
   },
+  {
+    title: 'Al Jabin Corporation',
+    category: 'Venture Group',
+    statusMetric: 'Live Production · Founder & CEO',
+    problem: 'Multi-industry startups across technology, education, healthcare, and publishing need unified governance and shared strategic positioning.',
+    solution:
+      'Founded an entrepreneurial holding group developing independent ventures across software engineering, creative design, healthcare identity, education, career tools, and publishing.',
+    techStack: ['React', 'TypeScript', 'Tailwind CSS'],
+    url: 'https://aljabincorporation-psi.vercel.app',
+    logoSrc: '/assets/previews/al-jabin-corporation-icon.svg',
+    previewImage: '/assets/previews/venture-al-jabin-corporation.webp',
+    allowLiveIframe: false,
+  },
 ];
 
 export const OPEN_SOURCE_PROJECTS: OpenSourceItem[] = [
