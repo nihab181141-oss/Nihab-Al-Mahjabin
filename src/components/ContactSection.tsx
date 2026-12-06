@@ -49,7 +49,7 @@ export function ContactSection() {
     <section
       id="contact"
       aria-labelledby="contact-section-heading"
-      className="mx-auto max-w-[1200px] px-5 py-20 sm:px-7 sm:py-24 lg:px-10 lg:py-28"
+      className="mx-auto max-w-[1200px] px-4 py-16 sm:px-7 sm:py-22 lg:px-10 lg:py-28"
     >
       <div className="mx-auto max-w-2xl">
         <div className="text-center">
@@ -104,7 +104,7 @@ export function ContactSection() {
           <FadeIn>
             <form
               onSubmit={handleSubmit}
-              className="mt-12 space-y-6 glass-card-sheen rounded-[28px] border border-white/20 bg-white/10 backdrop-blur-md p-7 sm:p-10 shadow-[0_18px_44px_-24px_rgba(12,45,72,0.25)]"
+              className="mt-10 sm:mt-12 space-y-5 sm:space-y-6 glass-card-sheen rounded-[24px] sm:rounded-[28px] border border-white/20 bg-white/10 backdrop-blur-md p-5 sm:p-10 shadow-[0_18px_44px_-24px_rgba(12,45,72,0.25)]"
             >
               <div>
                 <label htmlFor="sec-name" className="inline-flex items-center gap-2 text-[14px] font-bold text-[#111318]">
@@ -179,7 +179,7 @@ export function ContactSection() {
                 <button
                   type="submit"
                   disabled={status === 'sending'}
-                  className="inline-flex h-[52px] items-center justify-center gap-2.5 rounded-full bg-[#111318] px-9 text-[15px] font-semibold text-white whitespace-nowrap transition-all hover:-translate-y-0.5 hover:bg-[#1f242d] disabled:opacity-65 cursor-pointer shadow-[0_12px_28px_-10px_rgba(17,19,24,0.45)]"
+                  className="inline-flex h-[50px] sm:h-[52px] w-full sm:w-auto items-center justify-center gap-2.5 rounded-full bg-[#111318] px-8 sm:px-9 text-[15px] font-semibold text-white whitespace-nowrap transition-all hover:-translate-y-0.5 hover:bg-[#1f242d] disabled:opacity-65 cursor-pointer shadow-[0_12px_28px_-10px_rgba(17,19,24,0.45)]"
                 >
                   {status === 'sending' ? (
                     <>

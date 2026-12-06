@@ -21,7 +21,7 @@ export function BlogArticles({ onNavigateEssay }: BlogArticlesProps) {
     <section
       id="writing"
       aria-labelledby="writing-heading"
-      className="mx-auto max-w-[1200px] px-5 py-20 sm:px-7 sm:py-24 lg:px-10 lg:py-28"
+      className="mx-auto max-w-[1200px] px-4 py-16 sm:px-7 sm:py-22 lg:px-10 lg:py-28"
     >
       <FadeIn className="mx-auto max-w-3xl text-center">
         <div className="inline-flex items-center gap-2.5 text-[11.5px] tracking-[0.16em] sm:text-[12.5px] sm:tracking-[0.2em] font-bold uppercase text-[#0c2d48]">
@@ -51,7 +51,7 @@ export function BlogArticles({ onNavigateEssay }: BlogArticlesProps) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-40px', amount: 0.15 }}
               transition={{ duration: 0.55, delay: Math.min(idx * 0.07, 0.2), ease: [0.16, 1, 0.3, 1] }}
-              className="group glass-card-sheen rounded-[24px] border border-white/20 bg-white/10 backdrop-blur-md p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5 hover:-translate-y-0.5 shadow-[0_14px_34px_-22px_rgba(12,45,72,0.24)]"
+              className="group glass-card-sheen rounded-[24px] border border-white/20 bg-white/10 backdrop-blur-md p-5 sm:p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5 hover:-translate-y-0.5 shadow-[0_14px_34px_-22px_rgba(12,45,72,0.24)]"
             >
               <div className="flex items-start gap-4">
                 <div className="hidden sm:flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/30 border border-white/35 text-[#0c2d48]">
@@ -88,7 +88,7 @@ export function BlogArticles({ onNavigateEssay }: BlogArticlesProps) {
                 href={href}
                 onClick={(e) => handleEssayClick(e, essay.slug)}
                 aria-label={`Read essay: ${essay.title}`}
-                className="inline-flex h-[44px] items-center justify-center gap-2 rounded-full border border-white/35 bg-white/35 backdrop-blur-sm px-6 text-[13.5px] font-bold text-[#111318] whitespace-nowrap shrink-0 transition-all duration-150 group-hover:bg-[#111318] group-hover:text-white group-hover:border-[#111318]"
+                className="inline-flex h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-white/35 bg-white/35 backdrop-blur-sm px-6 text-[13.5px] font-bold text-[#111318] whitespace-nowrap shrink-0 transition-all duration-150 group-hover:bg-[#111318] group-hover:text-white group-hover:border-[#111318]"
               >
                 <span>Read Essay</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

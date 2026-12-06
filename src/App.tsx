@@ -10,6 +10,7 @@ import { CompaniesHelpedSection } from './components/CompaniesHelpedSection';
 import { CompaniesPage } from './components/CompaniesPage';
 import { ContactModal } from './components/ContactModal';
 import { ContactSection } from './components/ContactSection';
+import { CorporateStructureTree } from './components/CorporateStructureTree';
 import { EssayPage } from './components/EssayPage';
 import { FeaturedProjects } from './components/FeaturedProjects';
 import { FloraxenBuildsPage } from './components/FloraxenBuildsPage';
@@ -187,16 +188,19 @@ export default function App() {
                   onNavigateFloraxenBuilds={handleNavigateFloraxenBuilds}
                 />
 
-                <SectionBarrier index="03" label="Open Source & Tooling" tone="white" />
+                <SectionBarrier index="03" label="Corporate Structure" tone="mist" />
+                <CorporateStructureTree onNavigateFloraxenBuilds={handleNavigateFloraxenBuilds} />
+
+                <SectionBarrier index="04" label="Open Source & Tooling" tone="white" />
                 <ThingsBuilt />
 
-                <SectionBarrier index="04" label="Leadership Timeline" tone="mist" />
+                <SectionBarrier index="05" label="Leadership Timeline" tone="mist" />
                 <WorkExperience />
 
-                <SectionBarrier index="05" label="Articles & Essays" tone="white" />
+                <SectionBarrier index="06" label="Articles & Essays" tone="white" />
                 <BlogArticles onNavigateEssay={handleNavigateEssay} />
 
-                <SectionBarrier index="06" label="Book a Strategy Call" tone="sky" />
+                <SectionBarrier index="07" label="Book a Strategy Call" tone="sky" />
                 <ContactSection />
               </main>
             </>

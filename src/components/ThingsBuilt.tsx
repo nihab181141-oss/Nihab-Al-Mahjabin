@@ -7,7 +7,7 @@ export function ThingsBuilt() {
     <section
       id="open-source"
       aria-labelledby="open-source-heading"
-      className="mx-auto max-w-[1200px] px-5 py-20 sm:px-7 sm:py-24 lg:px-10 lg:py-28"
+      className="mx-auto max-w-[1200px] px-4 py-16 sm:px-7 sm:py-22 lg:px-10 lg:py-28"
     >
       <FadeIn className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
         <div>
@@ -39,12 +39,12 @@ export function ThingsBuilt() {
         </a>
       </FadeIn>
 
-      <div className="mt-14 grid grid-cols-1 gap-5 md:grid-cols-3">
+      <div className="mt-10 sm:mt-14 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
         {OPEN_SOURCE_PROJECTS.map((item, idx) => (
           <FadeIn
             key={item.name}
             delay={idx * 0.08}
-            className="group glass-card-sheen rounded-[24px] border border-white/20 bg-white/10 backdrop-blur-md p-7 flex flex-col justify-between hover:-translate-y-0.5 shadow-[0_14px_34px_-22px_rgba(12,45,72,0.24)]"
+            className="group glass-card-sheen rounded-[24px] border border-white/20 bg-white/10 backdrop-blur-md p-5 sm:p-7 flex flex-col justify-between hover:-translate-y-0.5 shadow-[0_14px_34px_-22px_rgba(12,45,72,0.24)]"
           >
             <div>
               <div className="flex items-center justify-between gap-3">

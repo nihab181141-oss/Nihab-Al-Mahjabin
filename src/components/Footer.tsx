@@ -130,14 +130,14 @@ export function Footer({
   return (
     <footer id="site-footer" className="border-t border-white/30 bg-white/55 backdrop-blur-md text-[#111318]">
       {/* Closing Conversion Banner */}
-      <div className="mx-auto max-w-[1200px] px-5 pt-20 pb-28 sm:px-7 sm:pt-24 md:pb-20 lg:px-10">
-        <div className="glass-card-sheen rounded-[32px] border border-white/20 bg-white/10 backdrop-blur-md p-8 sm:p-12 lg:p-14 shadow-[0_20px_50px_-28px_rgba(12,45,72,0.25)]">
+      <div className="mx-auto max-w-[1200px] px-4 pt-16 pb-20 sm:px-7 sm:pt-24 md:pb-20 lg:px-10">
+        <div className="glass-card-sheen rounded-[24px] sm:rounded-[32px] border border-white/20 bg-white/10 backdrop-blur-md p-6 sm:p-12 lg:p-14 shadow-[0_20px_50px_-28px_rgba(12,45,72,0.25)]">
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2.5 text-[11.5px] tracking-[0.16em] sm:text-[12.5px] sm:tracking-[0.2em] font-bold uppercase text-[#0c2d48]">
               <span className="h-[2px] w-6 rounded-full bg-[#0c2d48]" aria-hidden="true" />
               <span>Collaborate</span>
             </div>
-            <h2 className="mt-4 font-[family-name:var(--font-heading)] text-[28px] min-[380px]:text-[32px] leading-[1.15] font-extrabold tracking-[-0.025em] text-[#111318] sm:text-[44px] sm:leading-[1.08] sm:tracking-[-0.03em] lg:text-[50px] [text-wrap:balance]">
+            <h2 className="mt-4 font-[family-name:var(--font-heading)] text-[26px] min-[380px]:text-[32px] leading-[1.15] font-extrabold tracking-[-0.025em] text-[#111318] sm:text-[44px] sm:leading-[1.08] sm:tracking-[-0.03em] lg:text-[50px] [text-wrap:balance]">
               Ready to ship a{' '}
               <span className="font-[family-name:var(--font-accent)] italic font-semibold text-[#0c2d48]">
                 high-utility product
@@ -148,11 +148,11 @@ export function Footer({
               Open to venture partnerships, SaaS and EdTech architecture consulting, and enterprise React &amp; TypeScript builds.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            <div className="mt-7 sm:mt-8 flex flex-wrap items-center gap-4">
               <button
                 type="button"
                 onClick={() => onOpenContact('Strategy Call')}
-                className="inline-flex h-[52px] items-center justify-center gap-2.5 rounded-full bg-[#111318] px-8 text-[15px] font-semibold text-white whitespace-nowrap shrink-0 shadow-[0_12px_28px_-10px_rgba(17,19,24,0.45)] transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#1f242d] hover:shadow-[0_16px_32px_-10px_rgba(17,19,24,0.5)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111318] cursor-pointer"
+                className="inline-flex h-[50px] sm:h-[52px] w-full sm:w-auto items-center justify-center gap-2.5 rounded-full bg-[#111318] px-7 sm:px-8 text-[15px] font-semibold text-white whitespace-nowrap shrink-0 shadow-[0_12px_28px_-10px_rgba(17,19,24,0.45)] transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#1f242d] hover:shadow-[0_16px_32px_-10px_rgba(17,19,24,0.5)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111318] cursor-pointer"
               >
                 <span>Book a Strategy Call</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -162,8 +162,8 @@ export function Footer({
         </div>
 
         {/* Multi-Column Footer */}
-        <div className="mt-16 grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
-          <div className="lg:col-span-5 space-y-6">
+        <div className="mt-14 sm:mt-16 grid grid-cols-1 gap-10 sm:grid-cols-3 lg:grid-cols-12 lg:gap-8">
+          <div className="sm:col-span-3 lg:col-span-5 space-y-5 sm:space-y-6">
             <div className="flex items-center gap-3">
               <img
                 src="/assets/aistudio/nihab-al-mahjabin-icon-color_ca419e31.svg"

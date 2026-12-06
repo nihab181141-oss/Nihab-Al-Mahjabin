@@ -33,7 +33,7 @@ export function Hero({ onOpenContact }: HeroProps) {
   return (
     <section
       id="top"
-      className="relative mx-auto flex max-w-[1200px] flex-col justify-between px-5 pt-14 pb-20 sm:px-7 sm:pt-20 sm:pb-28 lg:px-10 lg:pt-24 lg:pb-32"
+      className="relative mx-auto flex max-w-[1200px] flex-col justify-between px-4 pt-12 pb-16 sm:px-7 sm:pt-20 sm:pb-24 lg:px-10 lg:pt-24 lg:pb-30"
     >
       {/* Founder Introduction */}
       <div className="mx-auto max-w-4xl text-center">
@@ -66,13 +66,13 @@ export function Hero({ onOpenContact }: HeroProps) {
           {BRAND.intro}
         </p>
 
-        <div className="mt-9 flex flex-wrap items-center justify-center gap-3.5 sm:gap-4">
+        <div className="mt-8 sm:mt-9 flex flex-col min-[420px]:flex-row min-[420px]:flex-wrap items-stretch min-[420px]:items-center justify-center gap-3 sm:gap-4">
           <motion.a
             href="#projects"
             whileHover={{ y: -2, scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             transition={{ type: 'spring', stiffness: 420, damping: 24 }}
-            className="group inline-flex h-[52px] items-center justify-center gap-2.5 rounded-full bg-[#111318] px-7 sm:px-8 text-[15px] font-semibold text-white whitespace-nowrap shrink-0 shadow-[0_12px_28px_-10px_rgba(17,19,24,0.45)] transition-colors duration-150 hover:bg-[#1f242d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111318]"
+            className="group inline-flex h-[50px] sm:h-[52px] items-center justify-center gap-2.5 rounded-full bg-[#111318] px-6 sm:px-8 text-[14.5px] sm:text-[15px] font-semibold text-white whitespace-nowrap shrink-0 shadow-[0_12px_28px_-10px_rgba(17,19,24,0.45)] transition-colors duration-150 hover:bg-[#1f242d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111318]"
           >
             <span>Explore My Ventures</span>
             <ArrowRight
@@ -90,7 +90,7 @@ export function Hero({ onOpenContact }: HeroProps) {
             whileHover={{ y: -2, scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             transition={{ type: 'spring', stiffness: 420, damping: 24 }}
-            className="inline-flex h-[52px] items-center justify-center gap-2 rounded-full border border-[#111318]/18 bg-white/85 px-6 sm:px-7 text-[15px] font-semibold text-[#111318] whitespace-nowrap shrink-0 shadow-[0_8px_20px_-12px_rgba(12,45,72,0.22)] backdrop-blur-xs transition-colors duration-150 hover:border-[#2587B8] hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111318]"
+            className="inline-flex h-[50px] sm:h-[52px] items-center justify-center gap-2 rounded-full border border-[#111318]/18 bg-white/85 px-6 sm:px-7 text-[14.5px] sm:text-[15px] font-semibold text-[#111318] whitespace-nowrap shrink-0 shadow-[0_8px_20px_-12px_rgba(12,45,72,0.22)] backdrop-blur-xs transition-colors duration-150 hover:border-[#2587B8] hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111318]"
           >
             <Calendar className="h-4 w-4 text-[#2587B8]" aria-hidden="true" />
             <span>Book a Strategy Call</span>

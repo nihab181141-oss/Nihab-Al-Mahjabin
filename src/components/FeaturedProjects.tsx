@@ -9,12 +9,18 @@ interface FeaturedProjectsProps {
   onNavigateFloraxenBuilds?: () => void;
 }
 
+function getVentureAnchorId(title: string): string {
+  const lower = title.toLowerCase();
+  if (lower.includes('sable')) return 'venture-sable';
+  return `venture-${lower.replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
+}
+
 export function FeaturedProjects({ onNavigateFloraxenBuilds }: FeaturedProjectsProps) {
   return (
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className="mx-auto max-w-[1200px] px-5 py-20 sm:px-7 sm:py-24 lg:px-10 lg:py-28"
+      className="mx-auto max-w-[1200px] px-4 py-16 sm:px-7 sm:py-22 lg:px-10 lg:py-28"
     >
       <FadeIn className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
         <div>
@@ -38,50 +44,51 @@ export function FeaturedProjects({ onNavigateFloraxenBuilds }: FeaturedProjectsP
         </p>
       </FadeIn>
 
-      <div className="mt-14 glass-card-sheen rounded-[28px] border border-white/20 bg-white/10 backdrop-blur-md px-4 sm:px-8 shadow-[0_18px_44px_-24px_rgba(12,45,72,0.25)] divide-y divide-white/20">
+      <div className="mt-12 sm:mt-14 glass-card-sheen rounded-[24px] sm:rounded-[28px] border border-white/20 bg-white/10 backdrop-blur-md px-3.5 sm:px-7 lg:px-8 shadow-[0_18px_44px_-24px_rgba(12,45,72,0.25)] divide-y divide-white/20">
         {FEATURED_PROJECTS.map((proj, idx) => (
           <motion.div
             key={proj.title}
+            id={getVentureAnchorId(proj.title)}
             initial={{ opacity: 0, y: 22 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-40px', amount: 0.12 }}
             transition={{ duration: 0.55, delay: Math.min(idx * 0.05, 0.2), ease: [0.16, 1, 0.3, 1] }}
-            className="group bg-transparent py-10 sm:py-12 px-2 sm:px-4 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+            className="group scroll-mt-24 bg-transparent py-8 sm:py-10 lg:py-12 px-1.5 sm:px-3 lg:px-4 grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8 items-center"
           >
-            <div className="lg:col-span-3 flex items-start gap-4">
-              <span className="font-mono text-[24px] font-bold text-[#0c2d48] tabular-nums">
+            <div className="md:col-span-12 lg:col-span-3 flex items-start gap-3.5 sm:gap-4">
+              <span className="font-mono text-[22px] sm:text-[24px] font-bold text-[#0c2d48] tabular-nums">
                 0{idx + 1}
               </span>
               <div>
                 <span className="text-[12px] font-bold uppercase tracking-wider text-[#0c2d48]">
                   {proj.category}
                 </span>
-                <p className="mt-1.5 font-mono text-[12.5px] font-semibold text-[#111318]/85">
+                <p className="mt-1 font-mono text-[12px] sm:text-[12.5px] font-semibold text-[#111318]/85">
                   {proj.statusMetric}
                 </p>
-                <p className="mt-2 font-mono text-[12px] font-medium text-[#0c2d48]/80">
+                <p className="mt-1.5 font-mono text-[11.5px] sm:text-[12px] font-medium text-[#0c2d48]/80">
                   {proj.techStack.join(' · ')}
                 </p>
               </div>
             </div>
 
-            <div className="lg:col-span-5">
-              <h3 className="font-[family-name:var(--font-heading)] text-[22px] sm:text-[25px] leading-[1.22] font-extrabold tracking-tight text-[#111318] group-hover:text-[#0c2d48] transition-colors">
+            <div className="md:col-span-7 lg:col-span-5">
+              <h3 className="font-[family-name:var(--font-heading)] text-[21px] sm:text-[24px] lg:text-[25px] leading-[1.22] font-extrabold tracking-tight text-[#111318] group-hover:text-[#0c2d48] transition-colors">
                 {proj.title}
               </h3>
-              <p className="mt-3 text-[15px] leading-[1.72] font-medium text-[#111318]/90 sm:text-[15.5px]">
+              <p className="mt-2.5 sm:mt-3 text-[14.5px] leading-[1.7] font-medium text-[#111318]/90 sm:text-[15.5px]">
                 <strong className="font-bold text-[#111318]">Problem:</strong> {proj.problem}
               </p>
-              <p className="mt-2 text-[15px] leading-[1.72] font-medium text-[#111318]/85 sm:text-[15.5px]">
+              <p className="mt-2 text-[14.5px] leading-[1.7] font-medium text-[#111318]/85 sm:text-[15.5px]">
                 <strong className="font-bold text-[#0c2d48]">Solution:</strong> {proj.solution}
               </p>
 
-              <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2.5">
+              <div className="mt-4 sm:mt-5 flex flex-wrap items-center gap-x-5 gap-y-2.5">
                 <a
                   href={proj.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex max-w-full items-center gap-2 font-mono text-[12.5px] sm:text-[13.5px] font-bold text-[#0c2d48] hover:underline underline-offset-4"
+                  className="inline-flex max-w-full items-center gap-2 font-mono text-[12px] sm:text-[13.5px] font-bold text-[#0c2d48] hover:underline underline-offset-4"
                 >
                   <Globe className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span className="break-all sm:break-normal">{proj.url}</span>
@@ -105,7 +112,7 @@ export function FeaturedProjects({ onNavigateFloraxenBuilds }: FeaturedProjectsP
             </div>
 
             {/* Real Website Preview Browser Frame */}
-            <div className="lg:col-span-4">
+            <div className="md:col-span-5 lg:col-span-4">
               <a
                 href={proj.url}
                 target="_blank"
