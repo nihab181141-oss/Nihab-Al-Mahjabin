@@ -161,6 +161,19 @@ export const TECH_STACK_DOCK: TechStackItem[] = [
 
 export const FEATURED_PROJECTS: FeaturedVenture[] = [
   {
+    title: 'Floraxen Labs',
+    category: 'Software Studio',
+    statusMetric: 'Live Production · CEO & Owner',
+    problem: 'Growing businesses need reliable custom web software and AI integrations without enterprise agency overhead.',
+    solution:
+      'Established a digital solutions company delivering production web platforms, custom software engineering, and AI automation.',
+    techStack: ['React', 'Node.js', 'AI Systems'],
+    url: 'https://floraxen-labs.vercel.app',
+    logoSrc: '/assets/aistudio/floraxen-labs-wordmark-color_f01dc89e.svg',
+    previewImage: '/assets/previews/venture-floraxen-labs.webp',
+    allowLiveIframe: true,
+  },
+  {
     title: 'FeLoW WebStaR',
     category: 'EdTech',
     statusMetric: 'Live Production · Founder & CEO',
@@ -198,19 +211,6 @@ export const FEATURED_PROJECTS: FeaturedVenture[] = [
     logoSrc: '/assets/aistudio/al-jabin-publications-wordmark-color_968ade48.svg',
     previewImage: '/assets/previews/venture-al-jabin-publications.webp',
     allowLiveIframe: true,
-  },
-  {
-    title: 'Floraxen Labs',
-    category: 'Software Studio',
-    statusMetric: 'Live Production · CEO & Owner',
-    problem: 'Growing businesses need reliable custom web software and AI integrations without enterprise agency overhead.',
-    solution:
-      'Established a digital solutions company delivering production web platforms, custom software engineering, and AI automation.',
-    techStack: ['React', 'Node.js', 'AI Systems'],
-    url: 'https://floraxen-labs.vercel.app',
-    logoSrc: '/assets/aistudio/floraxen-labs-wordmark-color_f01dc89e.svg',
-    previewImage: '/assets/previews/venture-floraxen-labs.webp',
-    allowLiveIframe: false,
   },
   {
     title: 'Lumora Studio',
