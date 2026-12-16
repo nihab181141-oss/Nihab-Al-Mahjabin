@@ -467,6 +467,30 @@ export const VENTURE_LOGOS: Record<string, VentureLogo> = {
     tierOneClass: 'h-16 sm:h-20 lg:h-24',
     tierTwoClass: 'h-20 sm:h-24 lg:h-28',
   },
+  theLastBenchWordmark: {
+    id: 'the-last-bench-wordmark',
+    src: '/assets/logos/the-last-bench-1.webp?v=2',
+    alt: 'The Last Bench logo',
+    kind: 'wordmark',
+    tierOneClass: 'h-13 sm:h-15 lg:h-[68px]',
+    tierTwoClass: 'h-12 sm:h-14 lg:h-[60px]',
+  },
+  theLastBenchBadge: {
+    id: 'the-last-bench-badge',
+    src: '/assets/logos/the-last-bench-2.webp?v=2',
+    alt: 'The Last Bench stacked emblem',
+    kind: 'wordmark',
+    tierOneClass: 'h-14 sm:h-16 lg:h-[72px]',
+    tierTwoClass: 'h-13 sm:h-15 lg:h-[66px]',
+  },
+  theLastBenchIcon: {
+    id: 'the-last-bench-icon',
+    src: '/assets/logos/the-last-bench-4.webp?v=2',
+    alt: 'The Last Bench emblem',
+    kind: 'icon',
+    tierOneClass: 'h-12 sm:h-14 lg:h-16',
+    tierTwoClass: 'h-11 sm:h-13 lg:h-[58px]',
+  },
 };
 
 export const VENTURE_WORDMARKS: VentureLogo[] = [
@@ -475,6 +499,7 @@ export const VENTURE_WORDMARKS: VentureLogo[] = [
   VENTURE_LOGOS.alJabinWordmark,
   VENTURE_LOGOS.floraxenLabsWordmark,
   VENTURE_LOGOS.medprofileWordmark,
+  VENTURE_LOGOS.theLastBenchWordmark,
 ];
 
 export const FEATURED_WORDMARKS = VENTURE_WORDMARKS;
@@ -485,6 +510,7 @@ export const VENTURE_GRID_ROW_ONE: VentureLogo[] = [
   VENTURE_LOGOS.alJabinIcon,
   VENTURE_LOGOS.floraxenIcon,
   VENTURE_LOGOS.floraxenLabsWordmark,
+  VENTURE_LOGOS.theLastBenchBadge,
   VENTURE_LOGOS.alJabinWordmark,
   VENTURE_LOGOS.medprofileSymbol,
 ];
@@ -493,6 +519,7 @@ export const VENTURE_GRID_ROW_TWO: VentureLogo[] = [
   VENTURE_LOGOS.floraxenLabsIcon,
   VENTURE_LOGOS.alJabinWordmark,
   VENTURE_LOGOS.felowWordmark,
+  VENTURE_LOGOS.theLastBenchIcon,
   VENTURE_LOGOS.alJabinIcon,
   VENTURE_LOGOS.sableIcon,
   VENTURE_LOGOS.medprofileWordmark,

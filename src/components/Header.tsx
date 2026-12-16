@@ -1,5 +1,5 @@
-import { Menu, X } from 'lucide-react';
-import { motion } from 'motion/react';
+import { ArrowUpRight, Calendar, Menu, X } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useState } from 'react';
 import { BRAND } from '../data/portfolio';
 
@@ -120,6 +120,20 @@ export function Header({
     };
   }, [isEssayPage, isCompaniesPage, isFloraxenBuildsPage, isPhotographyPage]);
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileOpen(false);
+    };
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [mobileOpen]);
+
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, link?: NavLinkItem) => {
     e.preventDefault();
     setMobileOpen(false);
@@ -216,8 +230,9 @@ export function Header({
                 type="button"
                 onClick={() => setMobileOpen(true)}
                 aria-expanded={mobileOpen}
+                aria-controls="mobile-navigation-drawer"
                 aria-label="Open navigation menu"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full text-[#111318] transition-colors hover:bg-black/5 xl:hidden cursor-pointer"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/50 bg-white/45 backdrop-blur-md text-[#111318] shadow-[0_6px_18px_-8px_rgba(12,45,72,0.22)] transition-all duration-150 hover:bg-white/75 xl:hidden cursor-pointer"
               >
                 <Menu className="h-5 w-5" />
               </button>
@@ -226,73 +241,139 @@ export function Header({
         </div>
       </header>
 
-      {/* Backdrop Overlay */}
-      {mobileOpen && (
-        <div
-          aria-hidden="true"
-          className="fixed inset-0 z-50 bg-[#111318]/40 backdrop-blur-xs transition-opacity xl:hidden"
-          onClick={() => setMobileOpen(false)}
-        />
-      )}
+      <AnimatePresence>
+        {mobileOpen && (
+          <>
+            {/* Backdrop Overlay */}
+            <motion.div
+              aria-hidden="true"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="fixed inset-0 z-50 bg-[#0c2d48]/40 backdrop-blur-sm xl:hidden"
+              onClick={() => setMobileOpen(false)}
+            />
 
-      {/* Slide-in Drawer from Right */}
-      <div
-        className={`fixed inset-y-0 right-0 z-50 w-full max-w-xs bg-white p-6 shadow-2xl transition-transform duration-300 ease-out xl:hidden ${
-          mobileOpen ? 'translate-x-0' : 'translate-x-full'
-        }`}
-      >
-        <div className="flex items-center justify-between border-b border-[#E5EBEF] pb-4">
-          <span className="font-[family-name:var(--font-heading)] text-[16px] font-bold text-[#111318]">
-            Navigation
-          </span>
-          <button
-            type="button"
-            onClick={() => setMobileOpen(false)}
-            aria-label="Close menu"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full text-[#111318] transition-colors hover:bg-black/5 cursor-pointer"
-          >
-            <X className="h-5 w-5" />
-          </button>
-        </div>
-
-        <nav
-          aria-label="Mobile navigation"
-          className="mt-6 flex flex-col gap-2 max-h-[calc(100vh-140px)] overflow-y-auto"
-        >
-          {NAV_LINKS.map((link) => {
-            const isActive = activeSection === link.key;
-            const href = link.routePath ?? `/#${link.sectionId}`;
-            return (
-              <a
-                key={link.key}
-                href={href}
-                aria-current={isActive ? (link.routePath ? 'page' : 'location') : undefined}
-                onClick={(e) => handleNavClick(e, link)}
-                className={`flex min-h-[44px] items-center justify-between gap-3 rounded-xl px-4 py-2.5 text-[15px] transition-colors ${
-                  isActive
-                    ? 'bg-[#EDF4F7] font-bold text-[#0c2d48]'
-                    : 'font-medium text-[#111318] hover:bg-[#EDF4F7]'
-                }`}
-              >
-                <span>{link.mobileLabel ?? link.label}</span>
-                {isActive && <span className="h-2 w-2 shrink-0 rounded-full bg-[#39A9D5]" aria-hidden="true" />}
-              </a>
-            );
-          })}
-          <div className="mt-6 border-t border-[#E5EBEF] pt-6">
-            <button
-              type="button"
-              onClick={() => {
-                setMobileOpen(false);
-                onOpenContact('Strategy Call');
-              }}
-              className="flex h-[46px] w-full items-center justify-center rounded-full bg-[#111318] px-5 text-[14px] font-medium text-white transition-colors hover:bg-[#1f242d] cursor-pointer"
+            {/* Frosted Sky-Glass Slide-in Drawer */}
+            <motion.div
+              id="mobile-navigation-drawer"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Mobile navigation"
+              initial={{ x: '100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '100%' }}
+              transition={{ type: 'spring', stiffness: 360, damping: 34 }}
+              className="fixed inset-y-0 right-0 z-50 flex w-[90vw] max-w-[360px] flex-col overflow-hidden rounded-l-[28px] border-l border-white/55 bg-gradient-to-b from-[#6CC2E4]/95 via-[#BBE3F4]/96 to-[#EDF6FA]/97 backdrop-blur-2xl shadow-[-20px_0_54px_-16px_rgba(12,45,72,0.42)] xl:hidden"
             >
-              Book a Strategy Call
-            </button>
-          </div>
-        </nav>
-      </div>
+              {/* Subtle Cloud & Sun Glare Atmosphere Matching Main Site */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-sky-clouds bg-cover bg-top opacity-25"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute top-0 right-0 h-56 w-56 bg-sun-glare mix-blend-screen opacity-80"
+              />
+
+              <div className="relative z-10 flex h-full flex-col p-5 sm:p-6">
+                {/* Drawer Header */}
+                <div className="flex items-center justify-between gap-3 border-b border-white/45 pb-4">
+                  <a
+                    href="/"
+                    onClick={(e) => handleNavClick(e)}
+                    className="flex min-w-0 items-center gap-2.5"
+                  >
+                    <img
+                      src="/assets/aistudio/nihab-al-mahjabin-icon-color_ca419e31.svg"
+                      alt=""
+                      className="h-9 w-9 shrink-0 object-contain"
+                    />
+                    <div className="min-w-0">
+                      <p className="text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#0c2d48]">
+                        Menu
+                      </p>
+                      <p className="truncate font-[family-name:var(--font-heading)] text-[15.5px] font-extrabold tracking-tight text-[#111318]">
+                        {BRAND.name}
+                      </p>
+                    </div>
+                  </a>
+
+                  <button
+                    type="button"
+                    onClick={() => setMobileOpen(false)}
+                    aria-label="Close navigation menu"
+                    className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/55 bg-white/60 text-[#111318] shadow-xs transition-colors hover:bg-white cursor-pointer"
+                  >
+                    <X className="h-4.5 w-4.5" />
+                  </button>
+                </div>
+
+                {/* Numbered Frosted Navigation Items */}
+                <nav
+                  aria-label="Mobile navigation links"
+                  className="mt-5 flex-1 space-y-2 overflow-y-auto pr-0.5"
+                >
+                  {NAV_LINKS.map((link, idx) => {
+                    const isActive = activeSection === link.key;
+                    const href = link.routePath ?? `/#${link.sectionId}`;
+                    const indexLabel = `0${idx + 1}`;
+                    return (
+                      <a
+                        key={link.key}
+                        href={href}
+                        aria-current={isActive ? (link.routePath ? 'page' : 'location') : undefined}
+                        onClick={(e) => handleNavClick(e, link)}
+                        className={`group flex min-h-[46px] items-center justify-between gap-3 rounded-2xl border px-3.5 py-2.5 text-[14.5px] transition-all duration-150 ${
+                          isActive
+                            ? 'border-[#111318] bg-[#111318] font-semibold text-white shadow-[0_10px_24px_-12px_rgba(17,19,24,0.45)]'
+                            : 'border-white/50 bg-white/55 font-semibold text-[#111318] backdrop-blur-sm hover:border-white/85 hover:bg-white/85 hover:text-[#0c2d48]'
+                        }`}
+                      >
+                        <span className="flex min-w-0 items-center gap-2.5">
+                          <span
+                            className={`font-mono text-[11px] font-bold tabular-nums ${
+                              isActive ? 'text-white/70' : 'text-[#0c2d48]/70'
+                            }`}
+                          >
+                            {indexLabel}
+                          </span>
+                          <span className="leading-snug">{link.mobileLabel ?? link.label}</span>
+                        </span>
+                        <ArrowUpRight
+                          className={`h-4 w-4 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${
+                            isActive ? 'text-white/90' : 'text-[#0c2d48]/60 group-hover:text-[#0c2d48]'
+                          }`}
+                          aria-hidden="true"
+                        />
+                      </a>
+                    );
+                  })}
+                </nav>
+
+                {/* Drawer Footer Action */}
+                <div className="mt-4 border-t border-white/45 pt-4">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileOpen(false);
+                      onOpenContact('Strategy Call');
+                    }}
+                    className="flex h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#111318] px-5 text-[14.5px] font-semibold text-white shadow-[0_12px_28px_-10px_rgba(17,19,24,0.45)] transition-all hover:bg-[#1f242d] cursor-pointer"
+                  >
+                    <Calendar className="h-4 w-4 text-[#8DD0EA]" aria-hidden="true" />
+                    <span>Book a Strategy Call</span>
+                  </button>
+                  <p className="mt-3 text-center font-mono text-[11px] font-semibold text-[#0c2d48]/80">
+                    Dhaka, Bangladesh · Worldwide
+                  </p>
+                </div>
+              </div>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
     </>
   );
 }

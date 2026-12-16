@@ -124,7 +124,8 @@ export default function App() {
   const isFloraxenBuildsPage =
     normalizedPath === '/floraxen-labs' || normalizedPath === '/things-built-with-floraxen-labs';
   const isPhotographyPage = normalizedPath === '/photography';
-  const isPhotographyAdminPage = normalizedPath === '/admin/photography';
+  const isPhotographyAdminPage =
+    normalizedPath === '/admin' || normalizedPath === '/admin/photography';
   const isHomeRoute = normalizedPath === '/';
   const isNotFound =
     !isHomeRoute &&

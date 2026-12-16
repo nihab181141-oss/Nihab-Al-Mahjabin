@@ -146,14 +146,14 @@ export function Hero({ onOpenContact }: HeroProps) {
               />
             </div>
 
-            <div className="flex items-center justify-center gap-6 min-[380px]:gap-8">
+            <div className="grid grid-cols-[1.2fr_1fr_1fr] items-center justify-items-center gap-3 min-[380px]:gap-5">
               <img
                 src={VENTURE_LOGOS.floraxenLabsWordmark.src}
                 alt={VENTURE_LOGOS.floraxenLabsWordmark.alt}
                 loading="eager"
                 decoding="async"
                 draggable={false}
-                className="h-12 min-[380px]:h-14 w-auto max-w-[54%] object-contain select-none pointer-events-none drop-shadow-[0_2px_10px_rgba(17,19,24,0.08)]"
+                className="h-11 min-[380px]:h-13 w-auto max-w-full object-contain select-none pointer-events-none drop-shadow-[0_2px_10px_rgba(17,19,24,0.08)]"
               />
               <img
                 src={VENTURE_LOGOS.medprofileWordmark.src}
@@ -161,7 +161,15 @@ export function Hero({ onOpenContact }: HeroProps) {
                 loading="eager"
                 decoding="async"
                 draggable={false}
-                className="h-20 min-[380px]:h-[90px] w-auto max-w-[42%] object-contain select-none pointer-events-none"
+                className="h-[72px] min-[380px]:h-[84px] w-auto max-w-full object-contain select-none pointer-events-none"
+              />
+              <img
+                src={VENTURE_LOGOS.theLastBenchWordmark.src}
+                alt={VENTURE_LOGOS.theLastBenchWordmark.alt}
+                loading="eager"
+                decoding="async"
+                draggable={false}
+                className="h-11 min-[380px]:h-[52px] w-auto max-w-full object-contain select-none pointer-events-none"
               />
             </div>
           </div>
@@ -205,14 +213,22 @@ export function Hero({ onOpenContact }: HeroProps) {
               />
             </div>
 
-            <div className="flex items-center justify-center gap-4 min-[380px]:gap-6">
+            <div className="grid grid-cols-[1.2fr_0.9fr_1fr_0.8fr] items-center justify-items-center gap-3 min-[380px]:gap-4">
               <img
                 src={VENTURE_LOGOS.floraxenLabsWordmark.src}
                 alt=""
                 loading="lazy"
                 decoding="async"
                 draggable={false}
-                className="h-11 min-[380px]:h-13 w-auto max-w-[42%] object-contain select-none pointer-events-none drop-shadow-[0_2px_8px_rgba(17,19,24,0.08)]"
+                className="h-10 min-[380px]:h-12 w-auto max-w-full object-contain select-none pointer-events-none drop-shadow-[0_2px_8px_rgba(17,19,24,0.08)]"
+              />
+              <img
+                src={VENTURE_LOGOS.theLastBenchBadge.src}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                draggable={false}
+                className="h-12 min-[380px]:h-14 w-auto max-w-full object-contain select-none pointer-events-none"
               />
               <img
                 src={VENTURE_LOGOS.alJabinWordmark.src}
@@ -220,7 +236,7 @@ export function Hero({ onOpenContact }: HeroProps) {
                 loading="lazy"
                 decoding="async"
                 draggable={false}
-                className="h-15 min-[380px]:h-[68px] w-auto max-w-full object-contain select-none pointer-events-none"
+                className="h-14 min-[380px]:h-16 w-auto max-w-full object-contain select-none pointer-events-none"
               />
               <img
                 src={VENTURE_LOGOS.medprofileSymbol.src}
@@ -228,7 +244,7 @@ export function Hero({ onOpenContact }: HeroProps) {
                 loading="lazy"
                 decoding="async"
                 draggable={false}
-                className="h-14 min-[380px]:h-16 w-auto max-w-full object-contain select-none pointer-events-none"
+                className="h-12 min-[380px]:h-14 w-auto max-w-full object-contain select-none pointer-events-none"
               />
             </div>
 
@@ -267,14 +283,22 @@ export function Hero({ onOpenContact }: HeroProps) {
               />
             </div>
 
-            <div className="flex items-center justify-center gap-7 min-[380px]:gap-10">
+            <div className="flex items-center justify-center gap-6 min-[380px]:gap-9">
               <img
                 src={VENTURE_LOGOS.sableIcon.src}
                 alt=""
                 loading="lazy"
                 decoding="async"
                 draggable={false}
-                className="h-[72px] min-[380px]:h-[84px] w-auto max-w-full object-contain select-none pointer-events-none"
+                className="h-[68px] min-[380px]:h-[80px] w-auto max-w-full object-contain select-none pointer-events-none"
+              />
+              <img
+                src={VENTURE_LOGOS.theLastBenchIcon.src}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                draggable={false}
+                className="h-11 min-[380px]:h-[52px] w-auto max-w-full object-contain select-none pointer-events-none"
               />
               <img
                 src={VENTURE_LOGOS.medprofileWordmark.src}
@@ -282,7 +306,7 @@ export function Hero({ onOpenContact }: HeroProps) {
                 loading="lazy"
                 decoding="async"
                 draggable={false}
-                className="h-[68px] min-[380px]:h-[80px] w-auto max-w-full object-contain select-none pointer-events-none"
+                className="h-[66px] min-[380px]:h-[76px] w-auto max-w-full object-contain select-none pointer-events-none"
               />
             </div>
           </div>
@@ -291,11 +315,11 @@ export function Hero({ onOpenContact }: HeroProps) {
         {/* Tablet & Desktop Showcase Layout (>= 640px) */}
         <div className="mt-8 hidden sm:block sm:mt-10">
           {/* Upper Tier: Responsive flex/grid for Flagship Wordmarks */}
-          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-4 sm:gap-x-8 sm:gap-y-5 lg:grid lg:grid-cols-5 lg:justify-items-center lg:gap-x-8">
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-4 sm:gap-x-8 sm:gap-y-5 lg:mx-auto lg:grid lg:max-w-4xl lg:grid-cols-3 lg:justify-items-center lg:gap-x-10 lg:gap-y-3">
             {FEATURED_WORDMARKS.map((logo) => (
               <div
                 key={`featured-${logo.id}`}
-                className="flex min-h-[84px] min-w-[140px] items-center justify-center sm:min-h-[104px] lg:min-h-[116px] lg:w-full lg:min-w-0"
+                className="flex min-h-[84px] min-w-[140px] items-center justify-center sm:min-h-[96px] lg:min-h-[98px] lg:w-full lg:min-w-0"
               >
                 <img
                   src={logo.src}

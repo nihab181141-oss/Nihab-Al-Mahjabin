@@ -50,6 +50,16 @@ type PreviewStatus = 'idle' | 'loading' | 'ready' | 'error';
 
 function parseReadableFirebaseError(err: unknown): string {
   const raw = err instanceof Error ? err.message : String(err);
+  if (raw.includes('auth/unauthorized-domain')) {
+    const host = typeof window !== 'undefined' ? window.location.hostname : 'this domain';
+    return `Google Sign-In is not yet authorized for "${host}". Add "${host}" in Firebase Console -> Authentication -> Settings -> Authorized domains.`;
+  }
+  if (raw.includes('auth/popup-blocked')) {
+    return 'Sign-in popup was blocked by your browser. Please allow popups for this site and tap Continue with Google again.';
+  }
+  if (raw.includes('auth/popup-closed-by-user')) {
+    return 'Google Sign-In was cancelled before completing.';
+  }
   try {
     const parsed = JSON.parse(raw) as { error?: string };
     if (parsed && typeof parsed.error === 'string') {
