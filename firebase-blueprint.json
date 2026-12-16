@@ -1,0 +1,125 @@
+{
+  "entities": {
+    "Category": {
+      "title": "Category",
+      "description": "Dynamic photography gallery category managed via the private admin portal.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Display name of the photography category."
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "description": "URL-safe lowercase slug derived from the category name."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the category was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the category was last updated."
+        }
+      },
+      "required": ["name", "slug", "createdAt", "updatedAt"]
+    },
+    "Photo": {
+      "title": "Photo",
+      "description": "Published photograph entry referencing an externally hosted image URL and a category.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Title of the photograph."
+        },
+        "imageUrl": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 2048,
+          "pattern": "^https?://.+",
+          "description": "Publicly accessible HTTPS/HTTP URL to the hosted photograph."
+        },
+        "categoryId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Document ID of the associated category in /categories."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 600,
+          "description": "Optional caption or story behind the photograph."
+        },
+        "capturedDate": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 32,
+          "pattern": "^(|\\d{4}-\\d{2}-\\d{2})$",
+          "description": "Optional ISO calendar date (YYYY-MM-DD) when the photograph was taken."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the photograph was published."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the photograph was last updated."
+        }
+      },
+      "required": [
+        "title",
+        "imageUrl",
+        "categoryId",
+        "description",
+        "capturedDate",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PhotographyMeta": {
+      "title": "PhotographyMeta",
+      "description": "One-time bootstrap sentinel preventing deleted initial categories from being re-created.",
+      "type": "object",
+      "properties": {
+        "initialized": {
+          "type": "boolean",
+          "description": "True once the initial 8 photography categories have been bootstrapped."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of initial bootstrap."
+        }
+      },
+      "required": ["initialized", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Publicly readable photography categories; write access restricted to the verified admin account."
+    },
+    "/photos/{photoId}": {
+      "schema": { "$ref": "#/entities/Photo" },
+      "description": "Publicly readable published photographs; write access restricted to the verified admin account."
+    },
+    "/photographyMeta/{metaId}": {
+      "schema": { "$ref": "#/entities/PhotographyMeta" },
+      "description": "Admin-only one-time initialization sentinel documents."
+    }
+  }
+}

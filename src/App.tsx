@@ -20,6 +20,10 @@ import { FounderBento } from './components/FounderBento';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { NotFoundPage } from './components/NotFoundPage';
+import { PhotographyAdminPage } from './components/PhotographyAdminPage';
+import { PhotographyErrorBoundary } from './components/PhotographyErrorBoundary';
+import { PhotographyPage } from './components/PhotographyPage';
+import { PhotographyShowcaseSection } from './components/PhotographyShowcaseSection';
 import { ScrollProgressBar } from './components/ScrollProgressBar';
 import { SectionBarrier } from './components/SectionBarrier';
 import { SeoHead } from './components/SeoHead';
@@ -97,14 +101,38 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
+  const handleNavigatePhotography = useCallback(() => {
+    if (window.location.pathname !== '/photography') {
+      window.history.pushState({}, '', '/photography');
+      setPathname('/photography');
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  const handleNavigatePhotographyAdmin = useCallback(() => {
+    if (window.location.pathname !== '/admin/photography') {
+      window.history.pushState({}, '', '/admin/photography');
+      setPathname('/admin/photography');
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
   const normalizedPath = pathname === '/' ? '/' : pathname.replace(/\/+$/, '') || '/';
   const activeSlug = getEssaySlugFromPath(normalizedPath);
   const activeEssay = activeSlug ? ESSAYS.find((item) => item.slug === activeSlug) : undefined;
   const isCompaniesPage = normalizedPath === '/companies';
   const isFloraxenBuildsPage =
     normalizedPath === '/floraxen-labs' || normalizedPath === '/things-built-with-floraxen-labs';
+  const isPhotographyPage = normalizedPath === '/photography';
+  const isPhotographyAdminPage = normalizedPath === '/admin/photography';
   const isHomeRoute = normalizedPath === '/';
-  const isNotFound = !isHomeRoute && !isCompaniesPage && !isFloraxenBuildsPage && !activeEssay;
+  const isNotFound =
+    !isHomeRoute &&
+    !isCompaniesPage &&
+    !isFloraxenBuildsPage &&
+    !isPhotographyPage &&
+    !isPhotographyAdminPage &&
+    !activeEssay;
 
   return (
     <MotionConfig reducedMotion="user">
@@ -138,9 +166,11 @@ export default function App() {
             onNavigateHome={handleNavigateHome}
             onNavigateCompanies={handleNavigateCompanies}
             onNavigateFloraxenBuilds={handleNavigateFloraxenBuilds}
+            onNavigatePhotography={handleNavigatePhotography}
             isEssayPage={Boolean(activeEssay)}
             isCompaniesPage={isCompaniesPage}
             isFloraxenBuildsPage={isFloraxenBuildsPage}
+            isPhotographyPage={isPhotographyPage}
           />
 
           {activeEssay ? (
@@ -157,6 +187,20 @@ export default function App() {
               onNavigateHome={handleNavigateHome}
               onOpenContact={handleOpenContact}
             />
+          ) : isPhotographyPage ? (
+            <PhotographyErrorBoundary onNavigateHome={() => handleNavigateHome()}>
+              <PhotographyPage
+                onNavigateHome={handleNavigateHome}
+                onNavigateAdmin={handleNavigatePhotographyAdmin}
+              />
+            </PhotographyErrorBoundary>
+          ) : isPhotographyAdminPage ? (
+            <PhotographyErrorBoundary onNavigateHome={() => handleNavigateHome()}>
+              <PhotographyAdminPage
+                onNavigateHome={() => handleNavigateHome()}
+                onNavigatePhotography={handleNavigatePhotography}
+              />
+            </PhotographyErrorBoundary>
           ) : isNotFound ? (
             <NotFoundPage
               pathname={pathname}
@@ -180,7 +224,7 @@ export default function App() {
                 <FloraxenBuildsSection onNavigateFloraxenBuilds={handleNavigateFloraxenBuilds} />
 
                 <SectionBarrier index="01" label="Founder Story & Capabilities" tone="white" />
-                <FounderBento />
+                <FounderBento onNavigatePhotography={handleNavigatePhotography} />
 
                 <SectionBarrier index="02" label="Featured Ventures" tone="sky" />
                 <FeaturedProjects
@@ -200,7 +244,10 @@ export default function App() {
                 <SectionBarrier index="06" label="Articles & Essays" tone="white" />
                 <BlogArticles onNavigateEssay={handleNavigateEssay} />
 
-                <SectionBarrier index="07" label="Book a Strategy Call" tone="sky" />
+                <SectionBarrier index="07" label="Beyond Code · Photography" tone="mist" />
+                <PhotographyShowcaseSection onNavigatePhotography={handleNavigatePhotography} />
+
+                <SectionBarrier index="08" label="Book a Strategy Call" tone="sky" />
                 <ContactSection />
               </main>
             </>
@@ -212,6 +259,8 @@ export default function App() {
             onNavigateEssay={handleNavigateEssay}
             onNavigateCompanies={handleNavigateCompanies}
             onNavigateFloraxenBuilds={handleNavigateFloraxenBuilds}
+            onNavigatePhotography={handleNavigatePhotography}
+            onNavigatePhotographyAdmin={handleNavigatePhotographyAdmin}
           />
         </div>
 

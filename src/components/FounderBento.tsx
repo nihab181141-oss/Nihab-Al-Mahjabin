@@ -97,7 +97,7 @@ function formatDhakaTime(): string {
   }
 }
 
-export function FounderBento() {
+export function FounderBento({ onNavigatePhotography }: { onNavigatePhotography?: () => void }) {
   const [dhakaTime, setDhakaTime] = useState<string>(() => formatDhakaTime());
   const [activeTech, setActiveTech] = useState<MarqueeTool>(TECH_MARQUEE_ROW_ONE[0]);
   const [activePillarId, setActivePillarId] = useState(FOUNDER_BENTO.pillars[0].id);
@@ -156,8 +156,20 @@ export function FounderBento() {
             </div>
           </div>
 
-          <div className="mt-6 pt-5 border-t border-white/25 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] font-semibold text-[#111318]">
+          <div className="mt-6 pt-5 border-t border-white/25 flex flex-wrap items-center justify-between gap-x-5 gap-y-2 text-[13px] font-semibold text-[#111318]">
             <span>Direct Founder-Led Architecture</span>
+            {onNavigatePhotography && (
+              <a
+                href="/photography"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigatePhotography();
+                }}
+                className="text-[#0c2d48] hover:underline underline-offset-4"
+              >
+                Personal Hobby: Photography →
+              </a>
+            )}
           </div>
         </FadeIn>
 

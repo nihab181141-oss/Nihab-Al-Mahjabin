@@ -99,6 +99,9 @@ export function generateSitemap(rootDir = ROOT_DIR) {
     registerUrl('/floraxen-labs', floraxenLastMod, 'weekly', '0.9');
   }
 
+  // Public Personal Photography Collection (App.tsx: pathname === '/photography'; /admin/photography stays excluded)
+  registerUrl('/photography', homeLastMod, 'weekly', '0.9');
+
   // All discovered essay routes (App.tsx: /writing/:slug from ESSAYS)
   for (const essay of essays) {
     if (!essay.slug) continue;

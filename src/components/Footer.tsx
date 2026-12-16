@@ -114,6 +114,8 @@ interface FooterProps {
   onNavigateEssay: (slug: string) => void;
   onNavigateCompanies: () => void;
   onNavigateFloraxenBuilds: () => void;
+  onNavigatePhotography: () => void;
+  onNavigatePhotographyAdmin: () => void;
 }
 
 export function Footer({
@@ -122,6 +124,8 @@ export function Footer({
   onNavigateEssay,
   onNavigateCompanies,
   onNavigateFloraxenBuilds,
+  onNavigatePhotography,
+  onNavigatePhotographyAdmin,
 }: FooterProps) {
   const handleScrollTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -259,6 +263,18 @@ export function Footer({
               </li>
               <li>
                 <a
+                  href="/photography"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigatePhotography();
+                  }}
+                  className="transition-colors hover:text-[#111318]"
+                >
+                  Photography
+                </a>
+              </li>
+              <li>
+                <a
                   href="/#contact"
                   onClick={(e) => {
                     e.preventDefault();
@@ -267,6 +283,18 @@ export function Footer({
                   className="transition-colors hover:text-[#111318]"
                 >
                   Contact
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/admin/photography"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigatePhotographyAdmin();
+                  }}
+                  className="text-[12.5px] text-[#687580]/80 transition-colors hover:text-[#0c2d48]"
+                >
+                  Photography Admin
                 </a>
               </li>
             </ul>

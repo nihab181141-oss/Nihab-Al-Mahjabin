@@ -8,9 +8,11 @@ interface HeaderProps {
   onNavigateHome: (sectionId?: string) => void;
   onNavigateCompanies: () => void;
   onNavigateFloraxenBuilds: () => void;
+  onNavigatePhotography: () => void;
   isEssayPage?: boolean;
   isCompaniesPage?: boolean;
   isFloraxenBuildsPage?: boolean;
+  isPhotographyPage?: boolean;
 }
 
 interface NavLinkItem {
@@ -27,6 +29,7 @@ const NAV_LINKS: NavLinkItem[] = [
   { key: 'open-source', label: 'Open Source', sectionId: 'open-source' },
   { key: 'experience', label: 'Experience', sectionId: 'experience' },
   { key: 'writing', label: 'Writing', sectionId: 'writing' },
+  { key: 'photography', label: 'Photography', routePath: '/photography' },
   { key: 'companies', label: 'Companies I Helped', routePath: '/companies' },
   {
     key: 'floraxen-labs',
@@ -41,26 +44,35 @@ export function Header({
   onNavigateHome,
   onNavigateCompanies,
   onNavigateFloraxenBuilds,
+  onNavigatePhotography,
   isEssayPage = false,
   isCompaniesPage = false,
   isFloraxenBuildsPage = false,
+  isPhotographyPage = false,
 }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState<string | null>(
-    isFloraxenBuildsPage
-      ? 'floraxen-labs'
-      : isCompaniesPage
-        ? 'companies'
-        : isEssayPage
-          ? 'writing'
-          : null
+    isPhotographyPage
+      ? 'photography'
+      : isFloraxenBuildsPage
+        ? 'floraxen-labs'
+        : isCompaniesPage
+          ? 'companies'
+          : isEssayPage
+            ? 'writing'
+            : null
   );
 
   useEffect(() => {
     const updateHeaderState = () => {
       const y = window.scrollY;
       setScrolled(y > 20);
+
+      if (isPhotographyPage) {
+        setActiveSection('photography');
+        return;
+      }
 
       if (isFloraxenBuildsPage) {
         setActiveSection('floraxen-labs');
@@ -106,11 +118,15 @@ export function Header({
       window.removeEventListener('scroll', updateHeaderState);
       window.removeEventListener('resize', updateHeaderState);
     };
-  }, [isEssayPage, isCompaniesPage, isFloraxenBuildsPage]);
+  }, [isEssayPage, isCompaniesPage, isFloraxenBuildsPage, isPhotographyPage]);
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, link?: NavLinkItem) => {
     e.preventDefault();
     setMobileOpen(false);
+    if (link?.routePath === '/photography') {
+      onNavigatePhotography();
+      return;
+    }
     if (link?.routePath === '/companies') {
       onNavigateCompanies();
       return;
@@ -156,7 +172,7 @@ export function Header({
 
             <nav
               aria-label="Primary navigation"
-              className="hidden xl:flex items-center gap-5 text-[13.5px] font-semibold"
+              className="hidden xl:flex items-center gap-4 2xl:gap-5 text-[13px] 2xl:text-[13.5px] font-semibold"
             >
               {NAV_LINKS.map((link) => {
                 const isActive = activeSection === link.key;
